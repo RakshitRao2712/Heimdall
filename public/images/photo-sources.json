@@ -1,0 +1,52 @@
+[
+  {
+    "asset": "public/images/discovery/cafe",
+    "source": "https://unsplash.com/photos/c08bw0Me8Gs",
+    "image": "https://images.unsplash.com/photo-1771308135794-bb59fba08976"
+  },
+  {
+    "asset": "public/images/discovery/bakery",
+    "source": "https://unsplash.com/photos/tsyh8rql3EQ",
+    "image": "https://images.unsplash.com/photo-1774758951271-e0886de596f7"
+  },
+  {
+    "asset": "public/images/discovery/restaurant",
+    "source": "https://unsplash.com/photos/vePzWEyYmdk",
+    "image": "https://images.unsplash.com/photo-1774978238509-edd44f91cc7a"
+  },
+  {
+    "asset": "public/images/discovery/dining",
+    "source": "https://unsplash.com/photos/X9xhmK5WUlc",
+    "image": "https://images.unsplash.com/photo-1783949247747-210d1403da8a"
+  },
+  {
+    "asset": "public/images/discovery/counter",
+    "source": "https://unsplash.com/photos/vePzWEyYmdk",
+    "image": "https://images.unsplash.com/photo-1774978238509-edd44f91cc7a"
+  },
+  {
+    "asset": "public/images/discovery/coffee",
+    "source": "https://unsplash.com/photos/xCkONKfffuU",
+    "image": "https://images.unsplash.com/photo-1780815227186-9adce46d69f6"
+  },
+  {
+    "asset": "public/images/discovery/flowers",
+    "source": "https://unsplash.com/photos/S0FpNGz_-LQ",
+    "image": "https://images.unsplash.com/photo-1775316762768-2c88bd5e0c1a"
+  },
+  {
+    "asset": "public/images/discovery/market",
+    "source": "https://unsplash.com/photos/nwpPqHpFge4",
+    "image": "https://images.unsplash.com/photo-1771659753573-e8498a262168"
+  },
+  {
+    "asset": "public/images/discovery/studio",
+    "source": "https://unsplash.com/photos/E1JkHWKUlOU",
+    "image": "https://images.unsplash.com/photo-1778940409591-53d67d2f8075"
+  },
+  {
+    "asset": "public/images/dashboard-background",
+    "source": "https://unsplash.com/photos/k3AaD-h6iGk",
+    "image": "https://images.unsplash.com/photo-1771924310799-930349452c76"
+  }
+]

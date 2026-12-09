@@ -35,6 +35,7 @@ const COLUMNS: readonly FooterColumn[] = [
   ]},
   {title:'Heimdall',href:'/about',links:[
     {label:'About',href:'/about'},
+    {label:'Blog',href:'/blog'},
     {label:'Free access',href:'/pricing'},
     {label:'Contact',href:'/contact'},
     {label:'Refund policy',href:'/refund'},

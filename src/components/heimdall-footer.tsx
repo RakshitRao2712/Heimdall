@@ -33,6 +33,7 @@ export function HeimdallFooter() {
         ], cta: { label: 'start.', href: '/dashboard' } },
         { title: 'Heimdall', links: [
           { label: 'About', href: '/about' },
+          { label: 'Blog', href: '/blog' },
           { label: 'Free access', href: '/pricing' },
           { label: 'Contact', href: '/contact' },
           { label: 'Refund policy', href: '/refund' },

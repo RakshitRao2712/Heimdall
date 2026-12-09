@@ -1,0 +1,29 @@
+import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { SiteNav } from '@/components/site-nav';
+import { PublicPageFooter } from '@/components/public-page-footer';
+import { blogPosts, articlePath, articleReadTime } from '@/content/blog-posts';
+import '@/components/ui/blog-3.css';
+
+export default function BlogArticlePage({ path }: { path: string }) {
+  const post = blogPosts.find(post => articlePath(post.slug) === path);
+  if (!post) return <div className="info-page"><SiteNav/><main className="blog-article"><h1>Article not found</h1><a href="/blog">Back to the blog</a></main><PublicPageFooter/></div>;
+  return <div className="info-page"><SiteNav/><main className="blog-article">
+    <a className="blog-back" href="/blog"><ArrowLeft size={16}/> All articles</a>
+    <article>
+      <header className="blog-article-header"><span className="blog-category">{post.category}</span><h1>{post.title}</h1><p className="blog-article-intro">{post.excerpt}</p>
+        <div className="blog-article-meta"><div className="blog-byline"><img className="blog-avatar" src="/images/rakshit-rao.jpg" alt="Rakshit Rao"/><div><strong>Rakshit Rao</strong><span>Heimdall · <time dateTime="2026-12-06">December 6, 2026</time></span></div></div><span><Clock size={14}/>{articleReadTime(post)}</span></div>
+      </header>
+      <img className="blog-article-cover" src={post.image} alt="Independent local business interior"/>
+      <div className="blog-article-layout">
+      <nav className="blog-article-toc" aria-label="In this article"><strong>In this article</strong>{post.sections.map(([heading], i) => <a key={heading} href={`#section-${i + 1}`}>{heading}</a>)}</nav>
+      <div className="blog-article-body">
+      {post.sections.map(([heading, ...paragraphs], i) => <section className="blog-chapter" key={heading} id={`section-${i + 1}`}>
+        <span className="blog-chapter-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+        <h2>{heading}</h2>{paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>)}
+      <aside className="blog-article-next"><h2>Put your research into action</h2><p>Follow the setup guide for your chosen provider, then start a focused search in Heimdall.</p><div><a href="/google-places-setup">Google Places setup <ArrowRight size={15}/></a><a href="/foursquare-setup">Foursquare setup <ArrowRight size={15}/></a><a href="/dashboard">Open Heimdall <ArrowRight size={15}/></a></div></aside>
+      </div>
+      </div>
+    </article>
+    <nav className="blog-related" aria-label="Related articles"><h2>Keep reading</h2>{blogPosts.filter(other => other.slug !== post.slug).map(other => <a key={other.slug} href={articlePath(other.slug)}>{other.title}<ArrowRight size={16}/></a>)}</nav>
+  </main><PublicPageFooter/></div>;
+}

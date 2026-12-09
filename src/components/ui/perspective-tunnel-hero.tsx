@@ -20,7 +20,7 @@ const IMAGES = [
     { src: "/images/discovery/coffee.webp", title: "Specialty Coffee" },
     { src: "/images/discovery/dining.webp", title: "Dining Room" },
     { src: "/images/discovery/counter.webp", title: "Café Counter" },
-    { src: "/images/discovery/studio.webp", title: "Creative Studio" },
+    { src: "/images/discovery/studio.webp", title: "Neighborhood Bagel Shop" },
     { src: "/images/discovery/market.webp", title: "Fresh Market" },
 ];
 
