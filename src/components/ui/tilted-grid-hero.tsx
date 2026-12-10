@@ -139,7 +139,7 @@ export function TiltedGridHero({
   className,
   ...props
 }: React.ComponentProps<"div"> & TiltedGridHeroProps) {
-  const [compact, setCompact] = React.useState(true);
+  const [compact, setCompact] = React.useState(false);
   React.useEffect(() => {
     const query = window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)');
     const update = () => setCompact(query.matches);
@@ -152,8 +152,7 @@ export function TiltedGridHero({
   const tile = `tgh-t-${id}`;
   const bend = (Math.min(85, Math.max(5, curve)) * Math.PI) / 180;
 
-  // Null until the observer has measured the hero. The band stays hidden
-  // until then, so a first paint laid out for the wrong size never shows.
+  // Render an estimated layout on first paint, then refine it after measuring.
   const [layout, setLayout] = React.useState<ReturnType<typeof measure> | null>(
     null,
   );
@@ -242,7 +241,7 @@ export function TiltedGridHero({
         aria-hidden
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
-          opacity: layout ? 1 : 0,
+          opacity: 1,
           // A shared vanishing point on the row's centre line, so the ends
           // grow evenly above and below it as they come toward the viewer.
           perspective: `${+(r * CAMERA).toFixed(3)}cqw`,

@@ -48,7 +48,7 @@ export function HomepageNav() {
         </NavigationMenuPositioner>
       </NavigationMenu>
       <div className="nav-header-actions">
-        <ShinyButton className="nav-start-button" onClick={() => window.location.assign(user ? '/dashboard' : '/login')}>
+        <ShinyButton className="nav-start-button" href={user ? '/dashboard' : '/login'}>
           {user ? 'Dashboard' : 'Get started'}
         </ShinyButton>
       </div>

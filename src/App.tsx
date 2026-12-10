@@ -39,7 +39,7 @@ export default function App() {
           <div className="hero-description">
             <p>{brand.description}</p>
             <div className="hero-actions">
-            <ShinyButton onClick={() => window.location.assign(user ? '/dashboard' : '/login')}>{loading ? 'Get started' : user ? 'Dashboard' : 'Get started'}</ShinyButton>
+            <ShinyButton href={user ? '/dashboard' : '/login'}>{loading ? 'Get started' : user ? 'Dashboard' : 'Get started'}</ShinyButton>
               <a className="hero-how-link" href="/how-it-works">How it works?</a>
             </div>
           </div>
