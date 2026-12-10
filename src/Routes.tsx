@@ -10,7 +10,8 @@ const InfoPage = lazy(() => import('./pages/InfoPage'));
 const DiscoveryPage = lazy(() => import('./pages/DiscoveryPage'));
 const BlogArticlePage = lazy(() => import('./pages/BlogArticlePage'));
 const BlogPage = lazy(() => import('./pages/BlogPage'));
-const Home = lazy(() => import('./App'));
+// The landing page must be ready when the intro ends, without a second chunk load.
+import Home from './App';
 const Login = lazy(() => import('./pages/Login'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 import { SessionProvider, useSession } from './auth/session';
