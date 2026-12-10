@@ -184,7 +184,7 @@ export function TiltedGridHero({
   // Fetch every image up front. A tile picks up its next one just before
   // it comes back into view, too late to start loading it then.
   React.useEffect(() => {
-    for (const { src } of (compact ? images.slice(0, 3) : images)) new Image().src = src;
+    for (const { src } of (compact ? images.slice(0, 3) : images)) new Image().src = src.startsWith("/images/discovery/") ? src.replace(".webp", "-480.webp") : src;
   }, [images, compact]);
 
   const { columns, sweep, unit, limit } =
@@ -303,7 +303,7 @@ export function TiltedGridHero({
                 >
                   {img ? (
                     <img
-                      src={img.src}
+                      src={img.src.startsWith("/images/discovery/") ? img.src.replace(".webp", "-480.webp") : img.src}
                       decoding="async"
                       alt={k === 0 ? (img.alt ?? "") : ""}
                       draggable={false}
