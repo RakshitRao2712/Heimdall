@@ -1,3 +1,5 @@
+import { CircleCheck, CreditCard, KeyRound } from 'lucide-react';
+import { StatusBadge } from '@/components/ui/status-badge';
 import brand from '@/seo/brand.json';
 import { MethodComparison } from '@/components/method-comparison';
 import { PageFAQ } from '@/components/page-faq';
@@ -36,11 +38,19 @@ export default function App() {
       <TiltedGridHero images={IMAGES} className="hero">
         <div className="hero-content">
           <div className="hero-title"><h1 className="hero-font-pair"><span className="hero-script">Your next</span><span className="hero-anton">customer,</span><span className="hero-heading-tail">waiting to be found.</span></h1></div>
-          <div className="hero-description">
+          <div className="hero-description" style={{ rowGap: 12 }}>
             <p>{brand.description}</p>
             <div className="hero-actions">
             <ShinyButton href={user ? '/dashboard' : '/login'}>{loading ? 'Get started' : user ? 'Dashboard' : 'Get started'}</ShinyButton>
               <a className="hero-how-link" href="/how-it-works">How it works?</a>
+            </div>
+            <div className="mt-4 flex max-w-full flex-col items-center gap-1 text-center">
+              <div className="flex w-full flex-wrap justify-center gap-1 sm:gap-2">
+                <StatusBadge className="hero-trust-metal" leftIcon={CircleCheck} leftLabel="Free to use" iconClassName="text-emerald-800" />
+                <StatusBadge className="hero-trust-metal" leftIcon={CreditCard} iconClassName="text-sky-800" leftLabel="No credit card required" />
+                <StatusBadge className="hero-trust-metal" leftIcon={KeyRound} iconClassName="text-amber-800" leftLabel="Bring your own API keys" />
+              </div>
+              <p className="hero-provider-note m-0 text-zinc-400">Provider usage charges may apply.</p>
             </div>
           </div>
         </div>
