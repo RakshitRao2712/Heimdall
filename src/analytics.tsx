@@ -1,9 +1,10 @@
+import { captureProductEvent, posthogConfigured, setPostHogConsent } from './posthog';
 import { safeAiReferrer } from './seo/ai-referral';
 import { useEffect, useState } from 'react';
 
 // Measurement IDs identify a public stream; they are not API credentials.
 const measurementId = 'G-Q5NJTPEFNN';
-const consentKey = 'heimdall-analytics-consent';
+const consentKey = posthogConfigured ? 'heimdall-analytics-consent-v2' : 'heimdall-analytics-consent';
 type Consent = 'accepted' | 'rejected' | null;
 type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; [key: `ga-disable-${string}`]: boolean | undefined };
 const analyticsWindow = () => window as unknown as AnalyticsWindow;
@@ -43,17 +44,25 @@ function disableAnalytics() {
     for (const domain of ['', ';domain=heimdall.life', ';domain=.heimdall.life']) document.cookie = `${name}=;Max-Age=0;path=/${domain};SameSite=Lax;Secure`;
   }
 }
-export function trackEvent(name: 'sign_up' | 'premium_activated' | 'search_completed', provider?: 'maps' | 'foursquare') {
+export function trackEvent(name: 'sign_up' | 'premium_activated' | 'search_completed' | 'api_key_connected' | 'lead_file_saved', provider?: 'maps' | 'foursquare') {
   if (readConsent() !== 'accepted' || window.location.hostname !== 'heimdall.life' || navigator.doNotTrack === '1') return;
   enableAnalytics();
+  captureProductEvent(name, provider);
   analyticsWindow().gtag?.('event', name, { ...pageData(), ...(provider ? { discovery_provider: provider } : {}) });
 }
 export function AnalyticsConsent() {
   const [consent, setConsent] = useState<Consent>(readConsent);
   const [settings, setSettings] = useState(false);
   const available = window.location.hostname === 'heimdall.life';
-  useEffect(() => { if (consent === 'accepted') enableAnalytics(); else disableAnalytics(); }, [consent]);
+  useEffect(() => { if (consent === 'accepted') enableAnalytics(); else disableAnalytics(); setPostHogConsent(consent === 'accepted' && available && navigator.doNotTrack !== '1'); }, [consent]);
+  useEffect(() => {
+    function syncConsent(event: StorageEvent) {
+      if (event.key === consentKey || event.key === null) setConsent(readConsent());
+    }
+    window.addEventListener('storage', syncConsent);
+    return () => window.removeEventListener('storage', syncConsent);
+  }, []);
   function choose(value: Exclude<Consent, null>) { try { localStorage.setItem(consentKey, value); } catch { /* Consent remains effective for this page. */ } setConsent(value); setSettings(false); }
   if (!available) return null;
-  return <>{(!consent || settings) ? <section className="analytics-consent" aria-label="Analytics preferences"><div><strong>A little insight. Your choice.</strong><p>Allow Google Analytics cookies to help us understand visits and improve Heimdall. Optional; rejecting won’t affect your access. <a href="/privacy">Privacy policy</a></p></div><div className="analytics-consent-actions"><button onClick={() => choose('rejected')}>Reject</button><button onClick={() => choose('accepted')}>Accept analytics</button></div></section> : <button className="analytics-preferences" onClick={() => setSettings(true)}>Cookie settings</button>}</>;
+  return <>{(!consent || settings) ? <section className="analytics-consent" aria-label="Analytics preferences"><div><strong>A little insight. Your choice.</strong><p>{posthogConfigured ? 'Allow Google Analytics and PostHog to measure visits and app usage and record masked session replays.' : 'Allow Google Analytics cookies to help us understand visits and improve Heimdall.'} Optional; rejecting won’t affect your access. <a href="/privacy">Privacy policy</a></p></div><div className="analytics-consent-actions"><button onClick={() => choose('rejected')}>Reject</button><button onClick={() => choose('accepted')}>Accept analytics</button></div></section> : <button className="analytics-preferences" onClick={() => setSettings(true)}>Cookie settings</button>}</>;
 }
