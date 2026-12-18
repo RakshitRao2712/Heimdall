@@ -28,5 +28,5 @@ assert(!sitemap.includes('/dashboard')&&!sitemap.includes('/login')&&!sitemap.in
 assert.equal((sitemap.match(/<loc>/g)||[]).length,origin?Object.keys(pages).length:0);
 if(origin)assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`));else assert(robots.includes('Disallow: /'));
 for(const path of ['/login','/dashboard','/404']){const html=await readFile(`dist${path}/index.html`,'utf8');assert(html.includes('noindex,follow'),`${path}: private/error index protection`);assert(!html.includes('rel="canonical"'),`${path}: private/error canonical`);}
-await access('dist/images/heimdall-social.png');await access('dist/images/heimdall-logo.svg');
+await access('dist/images/heimdall-social-v2.png');await access('dist/images/heimdall-logo.svg');
 console.log(`SEO checks passed: ${Object.keys(pages).length} public routes, unique metadata, initial headings, links, schema, assets, sitemap and noindex rules. ${origin?'Origin: '+origin:'Staging indexing intentionally disabled.'}`);
