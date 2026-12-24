@@ -6,7 +6,7 @@ Website: https://heimdall.life · Support: support@heimdall.life
 
 - Google Places: find operational businesses without a website listed in their returned record.
 - Foursquare: review available business websites, phone numbers, and social profiles.
-- Premium: ₹100 once for the product operating lifetime; provider API charges are separate.
+- Premium: FREE; provider API charges are separate.
 - Use your own provider keys. Results are not guaranteed and source permissions apply.
 
 Built with React, TypeScript, Vite, and a Spring Boot backend in `backend/`.
