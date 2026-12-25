@@ -11,11 +11,14 @@ if(raw){const u=new URL(raw);if(u.protocol!=='https:'||['localhost','127.0.0.1']
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const template=await readFile('dist/index.html','utf8');
 const nav=Object.entries(pages).map(([p,v])=>`<a href="${p}">${esc(p==='/'?'Home':v.title.split('|')[0].trim())}</a>`).join(' ');
+const canonicalUrls=[];
 for(const path of [...Object.keys(pages),'/login','/dashboard','/404']){
  const info=pages[path];const title=info?.title||(path==='/login'?'Sign In | Heimdall':path==='/dashboard'?'Dashboard | Heimdall':'Page Not Found | Heimdall');
  const description=info?.description||(path==='/404'?'This page could not be found. Return to Heimdall’s home page.':'Sign in to your private Heimdall workspace.');
  const indexable=!!origin&&!!info;
- const url=origin?origin+path:'';
+ // Cloudflare Pages serves directory indexes at /path/ and redirects /path.
+ const url=indexable ? origin + (path.endsWith('/') ? path : path + '/') : '';
+ if(indexable) canonicalUrls.push(url);
  const graph=origin&&info?{'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':origin+'/#organization',name:'Heimdall',url:origin,logo:origin+'/images/heimdall-logo.svg',sameAs:['https://www.linkedin.com/company/heimdall-linkedin/'],description:brand.description,contactPoint:{'@type':'ContactPoint',contactType:'customer support',email:brand.supportEmail}},{'@type':'WebSite','@id':origin+'/#website',url:origin,name:'Heimdall',publisher:{'@id':origin+'/#organization'}},{'@type':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'en',...(['/pricing','/how-it-works','/google-places-setup','/foursquare-setup'].includes(path)?{dateModified:review.date}:{}),isPartOf:{'@id':origin+'/#website'},about:{'@id':origin+'/#organization'}},...(path!=='/'?[{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin},{'@type':'ListItem',position:2,name:title.split('|')[0].trim(),item:url}]}]:[])]}:null;
  if(graph && ['/', '/pricing', '/how-it-works'].includes(path)) graph['@graph'].push({'@type':'SoftwareApplication','@id':origin+'/#software',name:'Heimdall',url:origin,applicationCategory:'BusinessApplication',operatingSystem:'Web browser',description:brand.description,isAccessibleForFree:true,featureList:['Google Places discovery','Foursquare business discovery','Named lead files','Team collaboration'],offers:{'@type':'Offer',url:origin+'/pricing',price:'0',priceCurrency:'INR',description:'Free Heimdall access. Provider API fees are separate and billed to your own account.'},publisher:{'@id':origin+'/#organization'}});
  if(graph){graph['@graph'].push({'@type':'Person','@id':origin+'/about#operator',name:brand.operator,url:origin+'/about'});const page=graph['@graph'].find(node=>node['@type']==='WebPage');if(['/how-it-works','/google-places-setup','/foursquare-setup'].includes(path))page.author={'@id':origin+'/about#operator'};}
@@ -29,5 +32,5 @@ for(const path of [...Object.keys(pages),'/login','/dashboard','/404']){
 }
 await writeFile('dist/robots.txt',origin?`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`:'User-agent: *\nDisallow: /\n');
 await writeFile('dist/release.json',JSON.stringify({revision}));
-await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${origin?Object.keys(pages).map(p=>`<url><loc>${origin}${p==='/'?'':p}</loc></url>`).join(''):''}</urlset>`);
+await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${canonicalUrls.map(url=>`<url><loc>${esc(url)}</loc></url>`).join('')}</urlset>`);
 console.log(`SEO: generated ${Object.keys(pages).length} public HTML pages. ${origin?'Production origin: '+origin:'No VITE_SITE_URL: indexing disabled until your domain is configured.'}`);
