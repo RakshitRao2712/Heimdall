@@ -6,11 +6,11 @@ import pages from '@/seo/pages.json';
 import { SiteNav } from '@/components/site-nav';
 import { ContentReview } from '@/components/content-review';
 const resourceLinks = [
-  ['/google-places', 'Google Places discovery'], ['/foursquare', 'Foursquare discovery'],
-  ['/for-freelancers', 'For freelancers'], ['/for-web-designers', 'For web designers'], ['/for-agencies', 'For agencies'],
-  ['/guides', 'Practical guides'], ['/guides/first-search', 'Your first search'],
-  ['/google-places-setup', 'Connect Google Places'], ['/foursquare-setup', 'Connect Foursquare'],
-  ['/how-it-works', 'How it works'], ['/pricing', 'Pricing'],
+  ['/google-places/', 'Google Places discovery'], ['/foursquare/', 'Foursquare discovery'],
+  ['/for-freelancers/', 'For freelancers'], ['/for-web-designers/', 'For web designers'], ['/for-agencies/', 'For agencies'],
+  ['/guides/', 'Practical guides'], ['/guides/first-search/', 'Your first search'],
+  ['/google-places-setup/', 'Connect Google Places'], ['/foursquare-setup/', 'Connect Foursquare'],
+  ['/how-it-works/', 'How it works'], ['/pricing/', 'Pricing'],
 ];
 export function DiscoveryLinks() { return <nav className="discovery-links" aria-label="Discovery guides and use cases">{resourceLinks.map(([href,label])=><a key={href} href={href}>{label} <span aria-hidden="true">↗</span></a>)}</nav>; }
 export default function DiscoveryPage({path}:{path:string}) {

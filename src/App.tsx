@@ -42,7 +42,7 @@ export default function App() {
             <p>{brand.description}</p>
             <div className="hero-actions">
             <ShinyButton href={user ? '/dashboard' : '/login'}>{loading ? 'Get started' : user ? 'Dashboard' : 'Get started'}</ShinyButton>
-              <a className="hero-how-link" href="/how-it-works">How it works?</a>
+              <a className="hero-how-link" href="/how-it-works/">How it works?</a>
             </div>
             <div className="mt-4 flex max-w-full flex-col items-center gap-1 text-center">
               <div className="flex w-full flex-wrap justify-center gap-1 sm:gap-2">

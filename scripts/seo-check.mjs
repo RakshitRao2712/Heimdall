@@ -39,7 +39,19 @@ for(const [path,page] of Object.entries(pages)){
   assert.equal(canonical.length,0,path+': no preview canonical');
   assert(html.includes('noindex,follow'),path+': unconfigured sites must not index');
  }
- for(const link of html.matchAll(/href="(\/[^"?#]*)/g)){const target=link[1];if(target.startsWith('/assets/')||target.startsWith('/images/')||target.startsWith('/fonts/'))await access('dist'+target);else assert(pages[target]||['/login','/dashboard'].includes(target),`${path}: unresolved internal link ${target}`);}
+ // Match the actual directory URLs, including links with fragments or query strings.
+ const base=new URL(path==='/'?'/':path+'/',origin||'https://preview.invalid');
+ for(const [,href] of html.matchAll(/\shref="([^"]+)"/g)){
+  const url=new URL(href,base);
+  if(url.origin!==base.origin)continue;
+  const target=url.pathname;
+  if(/^\/(assets|images|fonts)\//.test(target))await access('dist'+target);
+  else if(!['/login','/dashboard','/login/','/dashboard/'].includes(target)){
+   const route=target.replace(/\/$/,'')||'/';
+   assert(Object.hasOwn(pages,route),`${path}: unresolved internal link ${href}`);
+   assert.equal(target,route==='/'?'/':route+'/',`${path}: use the final directory URL for ${href}`);
+  }
+ }
 }
 const sitemap=await readFile('dist/sitemap.xml','utf8');
 assert(!sitemap.includes('/dashboard')&&!sitemap.includes('/login')&&!sitemap.includes('/api/'),'Private routes in sitemap');

@@ -19,26 +19,26 @@ const stagger = (index: number): React.CSSProperties => ({ animationDelay: `${in
 const MAX_LINKS = 5;
 
 const COLUMNS: readonly FooterColumn[] = [
-  {title:'Discovery workflow',href:'/how-it-works',links:[
-    {label:'Google Places discovery',href:'/google-places'},
-    {label:'Foursquare discovery',href:'/foursquare'},
-    {label:'How it works',href:'/how-it-works'},
-    {label:'Practical guides',href:'/guides'},
-    {label:'Your first search',href:'/guides/first-search'},
+  {title:'Discovery workflow',href:'/how-it-works/',links:[
+    {label:'Google Places discovery',href:'/google-places/'},
+    {label:'Foursquare discovery',href:'/foursquare/'},
+    {label:'How it works',href:'/how-it-works/'},
+    {label:'Practical guides',href:'/guides/'},
+    {label:'Your first search',href:'/guides/first-search/'},
   ]},
-  {title:'For your work',href:'/guides',links:[
-    {label:'For freelancers',href:'/for-freelancers'},
-    {label:'For web designers',href:'/for-web-designers'},
-    {label:'For agencies',href:'/for-agencies'},
-    {label:'Connect Google Places',href:'/google-places-setup'},
-    {label:'Connect Foursquare',href:'/foursquare-setup'},
+  {title:'For your work',href:'/guides/',links:[
+    {label:'For freelancers',href:'/for-freelancers/'},
+    {label:'For web designers',href:'/for-web-designers/'},
+    {label:'For agencies',href:'/for-agencies/'},
+    {label:'Connect Google Places',href:'/google-places-setup/'},
+    {label:'Connect Foursquare',href:'/foursquare-setup/'},
   ]},
-  {title:'Heimdall',href:'/about',links:[
-    {label:'About',href:'/about'},
-    {label:'Blog',href:'/blog'},
-    {label:'Free access',href:'/pricing'},
-    {label:'Contact',href:'/contact'},
-    {label:'Refund policy',href:'/refund'},
+  {title:'Heimdall',href:'/about/',links:[
+    {label:'About',href:'/about/'},
+    {label:'Blog',href:'/blog/'},
+    {label:'Free access',href:'/pricing/'},
+    {label:'Contact',href:'/contact/'},
+    {label:'Refund policy',href:'/refund/'},
   ]},
 ];
 
@@ -126,13 +126,13 @@ const Footer02 = () => {
         >
           <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Heimdall. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <a href="/terms" className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+            <a href="/terms/" className="text-xs text-muted-foreground transition-colors hover:text-foreground">
               Terms
             </a>
-            <a href="/privacy" className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+            <a href="/privacy/" className="text-xs text-muted-foreground transition-colors hover:text-foreground">
               Privacy
             </a>
-            <a href="/contact" className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+            <a href="/contact/" className="text-xs text-muted-foreground transition-colors hover:text-foreground">
               Support
             </a>
           </div>

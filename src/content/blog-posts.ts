@@ -36,5 +36,5 @@ export const blogPosts = [
     ],
   },
 ];
-export const articlePath = (slug: string) => `/blog/${slug}`;
+export const articlePath = (slug: string) => `/blog/${slug}/`;
 export const articleReadTime = (post: typeof blogPosts[number]) => `${Math.max(1, Math.ceil(post.sections.flat().join(' ').split(/\s+/).length / 200))} min read`;

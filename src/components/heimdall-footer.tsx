@@ -16,7 +16,7 @@ export function HeimdallFooter() {
       seed={23}
       email={supportEmail}
       newsletter={null}
-      status={{ label: 'free access · your API keys', href: '/pricing' }}
+      status={{ label: 'free access · your API keys', href: '/pricing/' }}
       mark="DISCOVER / CONNECT"
       timeZone="Asia/Kolkata"
       timeLabel="IST"
@@ -26,22 +26,22 @@ export function HeimdallFooter() {
       ]}
       columns={[
         { title: 'discover', links: [
-          { label: 'Google Places', href: '/google-places' },
-          { label: 'Foursquare', href: '/foursquare' },
-          { label: 'How it works', href: '/how-it-works' },
-          { label: 'Guides', href: '/guides' },
+          { label: 'Google Places', href: '/google-places/' },
+          { label: 'Foursquare', href: '/foursquare/' },
+          { label: 'How it works', href: '/how-it-works/' },
+          { label: 'Guides', href: '/guides/' },
         ], cta: { label: 'start.', href: '/dashboard' } },
         { title: 'Heimdall', links: [
-          { label: 'About', href: '/about' },
-          { label: 'Blog', href: '/blog' },
-          { label: 'Free access', href: '/pricing' },
-          { label: 'Contact', href: '/contact' },
-          { label: 'Refund policy', href: '/refund' },
+          { label: 'About', href: '/about/' },
+          { label: 'Blog', href: '/blog/' },
+          { label: 'Free access', href: '/pricing/' },
+          { label: 'Contact', href: '/contact/' },
+          { label: 'Refund policy', href: '/refund/' },
         ], cta: { label: 'say hi.', href: `mailto:${supportEmail}` } },
       ]}
       sideLinks={[
-        { icon: 'shield', label: 'privacy', href: '/privacy' },
-        { icon: 'doc', label: 'terms', href: '/terms' },
+        { icon: 'shield', label: 'privacy', href: '/privacy/' },
+        { icon: 'doc', label: 'terms', href: '/terms/' },
       ]}
       chat={{ label: 'email us', href: `mailto:${supportEmail}` }}
       copyright="© 2026 Heimdall"

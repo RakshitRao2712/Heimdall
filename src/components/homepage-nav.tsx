@@ -7,11 +7,11 @@ import {
 } from '@/components/ui/navigation-menu-1';
 
 const links = [
-  { label: 'Guides', href: '/guides' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'About', href: '/about' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'How it works', href: '/how-it-works' },
+  { label: 'Guides', href: '/guides/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Pricing', href: '/pricing/' },
+  { label: 'How it works', href: '/how-it-works/' },
 ];
 
 export function HomepageNav() {
@@ -32,11 +32,11 @@ export function HomepageNav() {
           <NavigationMenuItem>
             <NavigationMenuTrigger className="homepage-navigation-link">Setup</NavigationMenuTrigger>
             <NavigationMenuContent className="homepage-setup-content">
-              <NavigationMenuLink className="homepage-setup-link" href="/google-places-setup">
+              <NavigationMenuLink className="homepage-setup-link" href="/google-places-setup/">
                 <img src="/images/google-logo.svg" width="28" height="28" alt="" />
                 <span className="homepage-setup-copy"><span>Google Places Setup</span></span>
               </NavigationMenuLink>
-              <NavigationMenuLink className="homepage-setup-link" href="/foursquare-setup">
+              <NavigationMenuLink className="homepage-setup-link" href="/foursquare-setup/">
                 <img src="/images/foursquare-logo-white.svg" width="28" height="28" alt="" />
                 <span className="homepage-setup-copy"><span>Foursquare Setup</span></span>
               </NavigationMenuLink>
