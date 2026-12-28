@@ -36,6 +36,7 @@ export default function TextLoop({
   }, [rotatingTexts.length, interval, reduce]);
   const text = rotatingTexts[index % rotatingTexts.length] ?? '';
 
+  if (import.meta.env.SSR) return <span className="text-loop">{staticText} <span className="text-loop-gradient">{text}</span></span>;
   return <span className={cn('text-loop', className)}>
     <span className="sr-only">{staticText} {rotatingTexts[0]}</span>
     <span aria-hidden="true" className={cn('text-loop-static', staticTextClassName)}>{staticText}</span>

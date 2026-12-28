@@ -17,7 +17,7 @@ export function FAQ({ title = 'Clearly answered', subtitle = 'Your questions', c
   return <section className={cn('heimdall-faq', className)} aria-labelledby={`${id}-heading`} {...props}>
     <header className="faq-heading"><h2 id={`${id}-heading`}><em>{subtitle}</em><span>{title}</span></h2><p>Clear answers. A little less guesswork.</p></header>
     <div className="faq-tabs" aria-label="Question categories">{keys.map(key => <button type="button" key={key} aria-pressed={active === key} onClick={() => setSelected(key)} className={cn('faq-tab',active === key && 'is-selected')}><span>{categories[key]}</span><AnimatePresence>{active === key && <motion.i aria-hidden="true" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ duration: reduced ? 0 : .25 }}/>}</AnimatePresence></button>)}</div>
-    <div className="faq-list"><AnimatePresence mode="wait" initial={false}><motion.div key={active} initial={{ opacity: 0, y: reduced ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -8 }} transition={{ duration: reduced ? 0 : .2 }}>{(faqData[active] || []).map(entry => <FAQItem key={entry.question} {...entry}/>)}</motion.div></AnimatePresence></div>
+    <div className="faq-list">{keys.map(key => <motion.div key={key} hidden={key !== active} initial={false} animate={{ opacity: key === active ? 1 : 0, y: key === active || reduced ? 0 : 10 }} transition={{ duration: reduced ? 0 : .2 }}>{(faqData[key] || []).map(entry => <FAQItem key={entry.question} {...entry}/>)}</motion.div>)}</div>
   </section>;
 }
 function FAQItem({ question, answer, href, linkLabel }: FAQEntry) {

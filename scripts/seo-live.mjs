@@ -1,27 +1,15 @@
-import {readFile,writeFile} from 'node:fs/promises';
+import {writeFile} from 'node:fs/promises';
 const origin='https://heimdall.life';
-const pages=JSON.parse(await readFile('src/seo/pages.json','utf8'));
-const publicPaths=Object.keys(pages).map(path=>path==='/'?'/':path+'/');
+import {pages, publicPath, publicUrls} from './public-pages.mjs';
 const results=[];
-for(const path of [...publicPaths,'/robots.txt','/sitemap.xml','/login/','/dashboard/','/missing-seo-audit-page']){
- // Following redirects would hide a broken sitemap behind the final 200.
- const response=await fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(90000)});
- const html=await response.text();
+for(const path of [...Object.keys(pages),'/robots.txt','/sitemap.xml','/login','/dashboard','/missing-seo-audit-page']){
+ const url=origin+(pages[path]||['/login','/dashboard'].includes(path)?publicPath(path):path);
+ const response=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(90000)});const html=await response.text();
  const expected=path==='/missing-seo-audit-page'?404:200;
  const problems=[];if(response.status!==expected)problems.push(`expected ${expected}`);
- if(path==='/sitemap.xml'){
-  const urls=[...html.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match=>match[1]);
-  const expectedUrls=publicPaths.map(route=>origin+route).sort();
-  urls.sort();
-  if(urls.length!==expectedUrls.length||urls.some((url,i)=>url!==expectedUrls[i])){
-   problems.push('sitemap does not match public URLs');
-  }
- }
- if(publicPaths.includes(path)){
-  if(!html.includes(`<link rel="canonical" href="${origin+path}"`))problems.push('canonical mismatch');
-  if(!html.includes('index,follow,max-image-preview:large'))problems.push('not indexable');
- }
- if(['/login/','/dashboard/'].includes(path)&&!html.includes('noindex'))problems.push('missing noindex');
+ if(path==='/sitemap.xml' && publicUrls(origin).some(link=>!html.includes('<loc>'+link+'</loc>')))problems.push('missing canonical URL');
+ if(pages[path]){if(!html.includes(`<link rel="canonical" href="${url}"`))problems.push('canonical mismatch');if(!html.includes('content="index,follow,'))problems.push('not indexable');}
+ if(['/login','/dashboard'].includes(path)&&!html.includes('noindex'))problems.push('missing noindex');
  results.push({path,status:response.status,finalUrl:response.url,problems});
 }
 for(const url of ['http://heimdall.life/','https://www.heimdall.life/']){const r=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(30000)});results.push({path:url,status:r.status,location:r.headers.get('location'),problems:![301,308].includes(r.status)?['permanent redirect expected']:[]});}

@@ -1,7 +1,7 @@
 {
   "/": {
-    "title": "Heimdall | Find Local Business Leads & Website Opportunities",
-    "description": "Find businesses without websites with Google Places and discover business contacts with Foursquare. Organize leads and collaborate with your team.",
+    "title": "Heimdall | Find Local Business Leads for Web Design",
+    "description": "Search Google Places for businesses with no website listed or check Foursquare for contact details. Heimdall is free with your own API keys. Provider fees may apply.",
     "heading": "Your next customer, waiting to be found.",
     "sections": [
       [
@@ -75,7 +75,7 @@
   "/google-places-setup": {
     "title": "Connect Google Places API to Heimdall | Setup Guide",
     "description": "Set up Google Cloud billing, enable Places API (New), create and restrict your API key, and connect it to Heimdall. Understand separate Google usage charges.",
-    "heading": "Connect Google Places.",
+    "heading": "Connect Google Places",
     "sections": [
       [
         "Create your Google Cloud project",
@@ -176,8 +176,8 @@
     ]
   },
   "/foursquare-setup": {
-    "title": "Connect Foursquare Places | Heimdall",
-    "description": "Create a Foursquare Places key, connect it to Heimdall, and search local businesses. See free calls and separate provider billing.",
+    "title": "How to Connect a Foursquare Places API Key | Heimdall",
+    "description": "Create a Foursquare Service API key, connect it to Heimdall and troubleshoot a rejected key or an empty local search.",
     "heading": "Connect Foursquare",
     "sections": [
       [
@@ -201,9 +201,9 @@
     "sections": []
   },
   "/google-places": {
-    "title": "Google Places Lead Discovery | Heimdall",
-    "description": "Discover operational businesses without a listed website using Google Places. Review available details and choose a lead target with your own API key.",
-    "heading": "Find businesses without listed websites",
+    "title": "Find Businesses With No Website Listed | Google Places Leads",
+    "description": "Search by business type and city with your own Google Places key. Heimdall filters operational listings with no website field so you can verify each lead.",
+    "heading": "Find businesses with no website listed",
     "sections": [
       [
         "Start with a business type and city",
@@ -224,8 +224,8 @@
     ]
   },
   "/foursquare": {
-    "title": "Foursquare Business Discovery | Heimdall",
-    "description": "Find local businesses with Foursquare in Heimdall. Filter available websites, phones and social profiles, using your own Foursquare Places API key.",
+    "title": "Find Local Business Contact Details With Foursquare | Heimdall",
+    "description": "Search a business category and city with Foursquare. Filter by website, phone or social profile and review results in the current Heimdall session.",
     "heading": "Discover business contacts with Foursquare",
     "sections": [
       [
@@ -247,17 +247,17 @@
     ]
   },
   "/for-freelancers": {
-    "title": "Local Business Leads for Freelancers | Heimdall",
-    "description": "Build a focused local prospect list for your freelance services. Discover businesses, review available details, and organize eligible leads with Heimdall.",
-    "heading": "A focused prospecting workflow for freelancers",
+    "title": "How to Find Local Clients as a Freelancer | Heimdall",
+    "description": "Choose a niche, search one city and check which businesses could use your service. Build a shortlist based on a specific customer problem.",
+    "heading": "How to find local freelance clients",
     "sections": [
       [
         "Choose one service and one niche",
         "Start with a specific offer, such as website design for independent cafés. Search one city at a time so you can review relevance rather than collecting a broad untargeted list."
       ],
       [
-        "Find a reason to reach out",
-        "Google Places can identify listings without a website field. Foursquare can surface available websites and social profiles. Check the business yourself; do not assume a missing listing field means it needs your services."
+        "Check whether your service fits",
+        "A photographer researching cafés can compare a menu with the photos on the café’s own site. If the lunch menu changed but the gallery still shows the old dishes, a small reshoot is a specific idea to discuss."
       ],
       [
         "Keep useful context",
@@ -270,9 +270,9 @@
     ]
   },
   "/for-web-designers": {
-    "title": "Business Discovery for Web Designers | Heimdall",
-    "description": "Find local businesses to research for web design services. Compare Google Places and Foursquare signals and organize a thoughtful prospecting workflow.",
-    "heading": "Research your next web design opportunity",
+    "title": "How to Find Local Web Design Clients | Heimdall",
+    "description": "Find web design leads by checking local listings for missing website links, testing the customer journey and documenting one improvement for each prospect.",
+    "heading": "How to find local web design leads",
     "sections": [
       [
         "Look beyond the listing",
@@ -283,8 +283,8 @@
         "Use Foursquare’s available website field to inspect businesses in your target niche. Evaluate mobile usability, accessibility and clarity yourself; Heimdall does not automatically audit website quality."
       ],
       [
-        "Prepare a concrete suggestion",
-        "Write a short observation based on what you actually reviewed. Avoid telling a business its site is broken or outdated without evidence."
+        "Test a real task on a phone",
+        "Imagine a visitor ordering a cake. Can they find sizes, lead times and a way to request a quote without leaving the bakery’s site? Note the exact step that breaks. A working order form is a reason to move on."
       ],
       [
         "Track your own progress",
@@ -293,9 +293,9 @@
     ]
   },
   "/for-agencies": {
-    "title": "Local Business Prospecting for Agencies | Heimdall",
-    "description": "Coordinate local business research with your agency team. Discover businesses, organize eligible lead folders, add shared notes and track completion.",
-    "heading": "Keep your agency’s prospect research together",
+    "title": "Local Lead Research for Agencies and Teams | Heimdall",
+    "description": "Split prospect research across a team, skip businesses in saved files and track follow-up with shared notes on eligible leads.",
+    "heading": "How to coordinate local lead research",
     "sections": [
       [
         "Define a clear research brief",
@@ -306,8 +306,8 @@
         "Use Google Places for operational listings without a website field, or Foursquare for available business websites, phone numbers and social profiles. Both require your own provider key."
       ],
       [
-        "Coordinate eligible folders",
-        "Create or join a team and import a folder only when source terms allow sharing. Members can add attributed notes and mark leads Done so the team can see progress."
+        "Give each lead one owner",
+        "For an eligible team folder, leave a note such as “Mira checked the branch address on Monday. Arun will verify the booking page before anyone contacts the clinic.” Mark the task complete when the check is done."
       ],
       [
         "Keep quality checks human",
@@ -316,143 +316,98 @@
     ]
   },
   "/guides": {
-    "title": "Heimdall Guides | Search, Filters, Folders and Teams",
-    "description": "Practical Heimdall guides for connecting API keys, searching local businesses, reviewing results, and collaborating responsibly with your team.",
-    "heading": "Learn the local discovery workflow",
-    "sections": [
-      [
-        "Connect your provider",
-        "Follow the Google Places or Foursquare setup guide before your first search. Keep keys private and review provider billing."
-      ],
-      [
-        "Search and review",
-        "Use the illustrated walkthrough to understand query entry, lead targets and result filters. The screenshots show the actual interface with illustrative input, not guaranteed search results."
-      ],
-      [
-        "Organize and collaborate",
-        "Use eligible folders and shared team notes only where your provider permits saving and sharing. Read the workflow guide for the sequence."
-      ]
-    ]
+    "title": "Local Business Lead Generation Guides | Heimdall",
+    "description": "Compare Google Places and Foursquare, run your first search and learn how to keep repeat businesses out of your results.",
+    "heading": "Local business lead generation guides",
+    "sections": []
   },
   "/guides/first-search": {
     "title": "Your First Business Search in Heimdall | Illustrated Guide",
-    "description": "Follow an illustrated Heimdall search walkthrough: connect a provider key, enter a niche and city, choose a target, and review available results.",
+    "description": "Connect your own provider key, enter a category and city, choose a target and review the results of your first local business search in Heimdall.",
     "heading": "Run your first business search",
     "sections": [
       [
-        "1. Connect your own provider key",
+        "Connect your own provider key",
         "Sign in, open Scrape, and choose Google Places or Foursquare. Connect the appropriate key. Never include the key in screenshots, notes or public posts."
       ],
       [
-        "2. Enter your niche and location",
+        "Enter your niche and location",
         "Write a focused query such as restaurants in Boston. Choose 10 matches for a small first run. Google Places may expand queries; Foursquare makes one search request."
       ],
       [
-        "3. Follow progress and review results",
+        "Follow progress and review results",
         "Wait for completion or cancel if needed. Review the final count and stop reason. A target is an upper bound, not a promise of that number of matches."
       ],
       [
-        "4. Filter and check details",
+        "Filter and check details",
         "For Foursquare, filter by available website, phone or social profile. Verify business relevance and contact details yourself before outreach. Save or share only where source permissions allow."
       ]
     ]
   },
   "/blog": {
-    "title": "Blog | Heimdall - Local Business Discovery Insights",
-    "description": "Practical guides for finding local businesses, reviewing opportunities, and organizing your next connection with Heimdall.",
+    "title": "Local Lead Generation and Web Design Guides | Heimdall",
+    "description": "Learn how to verify a missing website, compare local business directories and decide which prospects to research for web design work.",
     "heading": "Small discoveries. New possibilities.",
     "sections": []
   },
   "/blog/businesses-without-websites": {
-    "title": "Businesses Without Websites: Find Local Leads | Heimdall",
-    "description": "Find local businesses with no website listed, verify what is missing, and build a thoughtful shortlist for your web design services.",
-    "heading": "Businesses without websites: how to find and review local opportunities",
-    "sections": [
-      [
-        "What does “a business without a website” mean?",
-        "A local business can have a Google listing, social profiles, and customer reviews without having a dedicated website. For a web designer or freelancer, that can be a useful starting point for research. It is not proof that the business wants a new website, has a budget, or needs your services. In Heimdall, Google Places discovery looks for operational businesses with no website listed in their Places record. A missing field is a signal to investigate: the business may already have a website that is absent from that listing."
-      ],
-      [
-        "Start with one business type and one location",
-        "Choose a category you understand and a focused area. For example, start with bakeries in a city where you can understand the local market. A focused search makes it easier to compare businesses and identify a specific problem you could help solve. Connect your own Google Places API key in Heimdall, enter the business type and location, and choose a lead target. Provider API usage is billed separately to your provider account. Targets are upper bounds; coverage and available qualifying businesses determine the results."
-      ],
-      [
-        "Verify the website before adding a prospect",
-        "Search for the business name and location, inspect its public listing, and check any linked social profiles. Look for a current official domain rather than assuming that an empty website field means there is no site. Check that the business is still operating and that the name, address, and phone number match. If you find an existing site, update your assessment: it may be a different kind of opportunity, or it may not belong on your shortlist at all."
-      ],
-      [
-        "Look for a practical reason a website could help",
-        "A useful opportunity is more specific than “you need a website.” A bakery might benefit from a clear menu and opening hours. A local service business might need an explanation of its service area and an easy enquiry route. Write down what you observed and the smallest useful improvement you could offer. Avoid promises about revenue, rankings, or guaranteed customers. Your proposal should reflect the business rather than a generic pitch."
-      ],
-      [
-        "Organize the shortlist in Heimdall",
-        "Save eligible results into a named lead file so you can revisit your research. Where the provider permits saving and sharing, keep review notes and coordinate with your team. Respect the provider’s data rules before storing, exporting, or sharing results. For later searches, use the skip-leads option and select saved files containing businesses you have already reviewed. This helps avoid repeats; it cannot guarantee that the provider will return enough new businesses."
-      ],
-      [
-        "Make contact with context",
-        "Use an appropriate public business contact channel, check the rules that apply to your outreach, and respect requests not to be contacted. Public contact details are not blanket permission to market. A short, specific message explaining the issue you noticed is more useful than a mass claim that every business needs a site. Heimdall helps you discover and organize possibilities; the research, relationship, and final decision remain yours."
-      ]
-    ]
+    "title": "How to Find Local Businesses Without Websites | Heimdall",
+    "description": "Search for businesses with no website listed, check the exact branch and verify an official domain before treating a listing as a web design lead.",
+    "heading": "Businesses without websites: how to find and review local opportunities"
   },
   "/blog/local-business-lead-discovery": {
     "title": "Local Business Lead Discovery: A Practical Guide | Heimdall",
     "description": "Choose between Google Places and Foursquare, run a focused search, and review business details before saving a shortlist.",
-    "heading": "Local business lead discovery: a practical workflow with Heimdall",
-    "sections": [
-      [
-        "Define what a useful lead looks like",
-        "Local business lead discovery starts with a clear question. Are you looking for businesses without a listed website, or businesses whose available contact details you want to research? Choose a business category, a location, and a reason the result would be relevant to your work. A search result is a potential research candidate, not a qualified customer. Qualification comes from checking the business, understanding its needs, and deciding whether there is a reasonable fit."
-      ],
-      [
-        "Choose the discovery method",
-        "Use Heimdall’s Google Places workflow when you want operational businesses with no website listed in their Places record. Verify each result independently because a missing website field does not establish that the business has no site. Use Foursquare discovery to explore local businesses and available websites, phone numbers, and social profiles. Apply the available filters to narrow your review. Neither method guarantees complete or current contact details."
-      ],
-      [
-        "Connect your provider and run a focused search",
-        "Follow the matching setup guide, connect your own provider API key, and keep that key private. Review your provider account’s billing and access settings before searching. Heimdall access and provider API usage are separate. Enter a business type and location, choose your target, and review the returned results. Google Places may expand across pages and related queries; Foursquare uses one provider search request per run. The number of qualifying matches can be lower than your target."
-      ],
-      [
-        "Check relevance and contact details",
-        "Confirm that the business name, location, operating status, and public contact details match. Visit a listed official website where available and distinguish business contact channels from personal details. Keep a brief reason for including each business. Remove irrelevant matches and flag details that need another check. A smaller, verified shortlist is easier to work with than a long list of uncertain entries."
-      ],
-      [
-        "Save, collaborate, and avoid repeated work",
-        "Where provider rules permit, save results into named lead files and organize eligible folders with your team. Use notes to record what was reviewed and completion markers to coordinate the next step. Before another search, select existing saved files in the skip-leads option to exclude businesses already in those files. This reduces repeated review, but it does not create additional provider coverage or guarantee fresh matches."
-      ],
-      [
-        "Measure useful progress",
-        "Review your saved searches in the dashboard and track the work that follows: verified businesses, relevant conversations, and clearly defined next steps. Raw result counts alone do not tell you whether your prospecting is useful. Keep outreach relevant and follow applicable rules and provider restrictions. Discovery is the beginning of a workflow, not a guarantee of consent, accuracy, or sales."
-      ]
-    ]
+    "heading": "Local business lead discovery: a practical workflow with Heimdall"
   },
   "/blog/find-local-business-opportunities": {
     "title": "Find Local Business Opportunities | Heimdall",
     "description": "Turn local business research into practical, relevant ideas for websites and services, then organize the next steps with your team.",
-    "heading": "Find local business opportunities by looking for specific needs",
+    "heading": "Find local business opportunities by looking for specific needs"
+  },
+  "/guides/google-places-vs-foursquare": {
+    "title": "Google Places vs Foursquare for Local Leads | Heimdall",
+    "description": "Choose Google Places to find businesses with no website listed. Choose Foursquare to review existing websites, phone numbers and social profiles.",
+    "heading": "Google Places vs Foursquare for local leads",
     "sections": [
       [
-        "Begin with a need you can actually address",
-        "A local business opportunity is a possible fit between a business’s needs and the service you can deliver. An incomplete online presence can suggest a question to explore, but it does not establish demand. Choose a service you understand well: a simple website, clearer service information, or a better enquiry path. Then choose a category where that service could be useful and where you can evaluate the current experience."
+        "Which search should I use for web design leads?",
+        "Use Google Places in Heimdall to shortlist operational businesses with no website listed. Use Foursquare to find existing sites you can review for a redesign. These filters describe Heimdall’s workflows. Google Places itself can also return websites."
       ],
       [
-        "Discover businesses in a focused area",
-        "Use Heimdall to search a specific business type and location. Google Places discovery can surface operational businesses with no listed website, while Foursquare can provide available business websites and contact details for further research. Connect your own provider key and review its billing and data rules. Search targets and filters help focus the work, but provider coverage determines what you can discover."
+        "Can I find phone numbers and social profiles?",
+        "Both searches can return phone numbers. In Foursquare, turn on the website or social profile filter to narrow the rows already returned. Missing fields mean that the provider supplied no value for that record."
       ],
       [
-        "Review the customer’s journey",
-        "Imagine a customer trying to find opening hours, understand the services, see a menu, or ask a question. Check public listings and the official site, if one exists, to see whether that information is clear. Describe a concrete observation rather than judging the business. “The listing has no menu link” is something you can verify. “You are losing customers” is a claim you usually cannot establish from a listing."
+        "How many API requests does a search use?",
+        "Foursquare uses one Places request per search. Heimdall asks Google for up to 20 candidates per page and can try three pages per query before moving to related wording. The default overall budget is 50 requests. A run stops early when it reaches its target."
       ],
       [
-        "Prioritize the strongest fit",
-        "Rank prospects by relevance to your service, confidence in your research, and whether an appropriate business contact channel exists. Set aside businesses where the need is unclear or your service would add little value. Prepare one useful suggestion for each shortlisted business. Include enough context to show that you reviewed it individually, and avoid promising outcomes you cannot substantiate."
+        "What happens when I reload the page?",
+        "Heimdall keeps Foursquare results in the open page. Reloading clears them. The Google workflow adds results to recent history. Check the provider’s storage and sharing rules before retaining or exporting any data."
+      ]
+    ]
+  },
+  "/guides/skip-duplicate-leads": {
+    "title": "How to Skip Duplicate Leads in Local Searches | Heimdall",
+    "description": "Select saved files before a search. Heimdall skips matching businesses by provider ID, name and address, or name and phone number.",
+    "heading": "How to skip duplicate business leads",
+    "sections": [
+      [
+        "How do I exclude businesses I already found?",
+        "Open Google Places or Foursquare, expand “Skip leads from saved files” and select your own eligible files before searching. Heimdall checks new candidates against those files and leaves the originals unchanged. Clear the selection to include those businesses again."
       ],
       [
-        "Keep team work coordinated",
-        "Where saving and sharing are permitted by the provider, use named lead files and shared folders in Heimdall to keep the research together. Leave notes with the observation, who reviewed it, and the next agreed action. Use completion markers to reduce duplicated work. When generating another list, select your existing files in skip leads so already saved businesses can be excluded from the next results."
+        "What counts as the same business?",
+        "A matching provider ID can identify the same listing. Heimdall also compares the normalized name with the address or phone number. A name alone is insufficient because two branches can share a brand."
       ],
       [
-        "Start a respectful conversation",
-        "Check applicable outreach rules before contacting a business and use an appropriate channel. Explain your observation and a practical suggestion briefly, then let the business decide whether to discuss it. The goal is a relevant conversation, not a guaranteed sale. Heimdall supports discovery and organization; understanding the business and delivering useful work are the steps that turn a possibility into a relationship."
+        "Why can an old lead appear again?",
+        "A record without a stable ID, a usable phone number or a matching address can slip through. Select every relevant personal file. A team folder alone does not add its businesses to your exclusions."
+      ],
+      [
+        "Will I still get the requested number of leads?",
+        "Google Places can keep looking within the request budget. Foursquare checks up to 50 candidates in one request when exclusions are selected. If too few candidates remain, you receive fewer results."
       ]
     ]
   }

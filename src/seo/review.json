@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-10",
-  "label": "10 November 2026",
+  "date": "2026-12-17",
+  "label": "17 December 2026",
   "sources": [
     {"label":"Google Places setup and key restrictions","url":"https://developers.google.com/maps/documentation/places/web-service/get-api-key"},
     {"label":"Google Maps global pricing by SKU","url":"https://developers.google.com/maps/billing-and-pricing/pricing"},

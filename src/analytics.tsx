@@ -1,3 +1,4 @@
+import pages from './seo/pages.json';
 import { captureProductEvent, posthogConfigured, setPostHogConsent } from './posthog';
 import { safeAiReferrer } from './seo/ai-referral';
 import { useEffect, useState } from 'react';
@@ -9,16 +10,20 @@ type Consent = 'accepted' | 'rejected' | null;
 type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; [key: `ga-disable-${string}`]: boolean | undefined };
 const analyticsWindow = () => window as unknown as AnalyticsWindow;
 const routes: Record<string, string> = {
-  '/': 'Heimdall home', '/pricing': 'Heimdall pricing', '/how-it-works': 'How Heimdall works',
-  '/google-places-setup': 'Google Places setup', '/foursquare-setup': 'Foursquare setup',
-  '/contact': 'Contact Heimdall', '/privacy': 'Heimdall privacy', '/terms': 'Heimdall terms',
-  '/about': 'About Heimdall', '/refund': 'Heimdall refunds', '/login': 'Heimdall sign in', '/dashboard': 'Heimdall workspace',
+  ...Object.fromEntries(Object.entries(pages).map(([path, page]) => [path, page.title])),
+  '/login': 'Heimdall sign in', '/dashboard': 'Heimdall workspace',
 };
 function readConsent(): Consent { try { const value = localStorage.getItem(consentKey); return value === 'accepted' || value === 'rejected' ? value : null; } catch { return null; } }
 function pageData() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   // Never transmit query strings, hashes, unknown paths, or DOM-derived page titles.
-  return { page_location: `https://heimdall.life${routes[path] ? path : '/404'}`, page_title: routes[path] || 'Page not found', page_referrer: safeAiReferrer(document.referrer) };
+  const known = Object.hasOwn(routes, path);
+  const canonical = path !== '/' && Object.hasOwn(pages, path) ? path + '/' : path;
+  return {
+    page_location: 'https://heimdall.life' + (known ? canonical : '/404'),
+    page_title: known ? routes[path] : 'Page not found',
+    page_referrer: safeAiReferrer(document.referrer),
+  };
 }
 let started = false;
 function enableAnalytics() {

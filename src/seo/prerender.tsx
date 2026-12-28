@@ -1,13 +1,18 @@
-import BlogArticlePage from '../pages/BlogArticlePage';
-import BlogPage from '../pages/BlogPage';
-import DiscoveryPage from '../pages/DiscoveryPage';
-import AboutPage from '../pages/AboutPage';
 import { renderToStaticMarkup } from 'react-dom/server';
-import Home from '../App';
-import InfoPage from '../pages/InfoPage';
-import PolicyPage from '../pages/PolicyPage';
+import { publicModule } from './discovery';
+
+const views = import.meta.glob<{ default: React.ComponentType<{path: string}> }>(
+  ['/src/App.tsx', '/src/pages/*Page.tsx'], { eager: true },
+);
+
 export function renderPublicPage(path: string) {
-  const element = path.startsWith('/blog/') ? <BlogArticlePage path={path}/> : path === '/blog' ? <BlogPage/> : ['/google-places','/foursquare','/for-freelancers','/for-web-designers','/for-agencies','/guides','/guides/first-search'].includes(path) ? <DiscoveryPage path={path}/> : path === '/about' ? <AboutPage/> : path === '/' ? <Home/> : ['/contact','/privacy','/terms','/refund'].includes(path) ? <PolicyPage path={path}/> : <InfoPage path={path}/>;
-  // Entrance transforms are decorative; initial HTML must remain readable without JavaScript.
-  return renderToStaticMarkup(element).replace(/style="[^"]*"/g, '');
+  const source = publicModule(path);
+  if (!source || !views['/' + source]) throw new Error('Missing public page for ' + path);
+  const Page = views['/' + source].default;
+  // Preserve layout, especially the hero image geometry, but never hide text for an entrance animation.
+  return renderToStaticMarkup(<Page path={path}/>).replace(/ style="[^"]*"/g, style =>
+    /(?:opacity:0(?:;|")|visibility:hidden)/.test(style) ? '' : style);
 }
+
+export { articlePublished, blogPosts, articlePath } from '../content/blog-posts';
+export { guides, publicModule } from './discovery';

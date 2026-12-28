@@ -18,7 +18,9 @@ export function usePublicPageFade(path: string) {
         animation.onfinish = () => { element.style.removeProperty('opacity'); animation.cancel(); animations.delete(animation); };
       }
     }, {threshold: 0, rootMargin: '0px 0px -24px 0px'});
-    elements.forEach(element => { element.style.opacity = '0'; observer.observe(element); });
+    // Never fade out already visible prerendered content while React starts.
+    elements.filter(element => element.getBoundingClientRect().top >= window.innerHeight)
+      .forEach(element => observer.observe(element));
     return () => {observer.disconnect(); animations.forEach(animation => animation.cancel()); elements.forEach(element => element.style.removeProperty('opacity'));};
   }, [path]);
 }

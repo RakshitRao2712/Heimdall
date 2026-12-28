@@ -24,7 +24,7 @@ export default function Onboarding({ onComplete }: { onComplete: () => void }) {
     finally { setBusy(false); }
   }
   return <main className="onboarding-page">
-    <a href="/" className="onboarding-brand"><img src="/images/heimdall-logo.svg" alt="" />HEIMDALL</a>
+    <a href="/" className="onboarding-brand"><img src="/images/heimdall-logo.svg" alt="" />Heimdall</a>
     <motion.section className="onboarding-card onboarding-entrance" aria-labelledby="onboarding-title"
       initial={reducedMotion ? false : { opacity: 0, scale: 0.94, y: 28 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}

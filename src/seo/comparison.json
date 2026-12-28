@@ -6,6 +6,7 @@
     {"label":"Contact details","google":"Business phone when available","foursquare":"Phone and social profiles when available"},
     {"label":"Lead target","google":"10, 25, or 50 qualifying matches","foursquare":"Up to 10, 25, or 50 listings"},
     {"label":"Search behavior","google":"May expand across pages and related queries","foursquare":"One provider search request per run"},
+    {"label":"After a refresh","google":"Recent search history, subject to source rules","foursquare":"Results clear on page reload"},
     {"label":"API access","google":"Your Google Places API key","foursquare":"Your Foursquare Service API key"},
     {"label":"Usage charges","google":"Billed separately by Google","foursquare":"Billed separately by Foursquare"}
   ]

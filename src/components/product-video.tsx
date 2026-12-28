@@ -53,7 +53,7 @@ export function ProductVideo() {
   }
   return <section id="how-it-works" className="product-video-section" aria-label="See Heimdall in action">
     <div className="product-video-frame">
-      <video ref={video} src="/videos/heimdall-overview-audio.mp4" loop muted={muted} playsInline preload="metadata" poster="/images/heimdall-video-poster.webp" onPlay={() => {
+      <video ref={video} src="/videos/heimdall-overview-audio.mp4" loop muted={muted} playsInline preload="none" poster="/images/heimdall-video-poster.webp" onPlay={() => {
         if (!visible.current || document.hidden || !wantsPlayback.current) video.current?.pause();
         else setPlaying(true);
       }} onPause={() => setPlaying(false)} aria-label="Heimdall product walkthrough">

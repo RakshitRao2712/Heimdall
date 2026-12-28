@@ -10,7 +10,7 @@ import { ShinyButton } from "@/components/ui/shiny-button";
 import { HeimdallFooter } from '@/components/heimdall-footer';
 import InkOrbitFeatures from '@/components/ui/ink-orbit-features';
 import { Features } from '@/components/blocks/features-8';
-import { SiteNav } from '@/components/site-nav';
+import { HomepageNav } from '@/components/homepage-nav';
 import { ProductVideo } from '@/components/product-video';
 import { TiltedGridHero } from '@/components/ui/tilted-grid-hero';
 
@@ -32,12 +32,12 @@ export default function App() {
   useHomepageFade();
   return (
     <>
-    <main className="page homepage-surface relative z-10 bg-background">
+    <main className="page homepage-surface relative z-10">
       <section id="home" className="first-hero">
-      <SiteNav />
+      <HomepageNav footerWordmark />
       <TiltedGridHero images={IMAGES} className="hero">
         <div className="hero-content">
-          <div className="hero-title"><h1 className="hero-font-pair"><span className="hero-script">Your next</span><span className="hero-anton">customer,</span><span className="hero-heading-tail">waiting to be found.</span></h1></div>
+          <div className="hero-title"><h1 className="hero-font-pair"><span className="hero-script">Your next</span>{' '}<span className="hero-anton">customer,</span>{' '}<span className="hero-heading-tail">waiting to be found.</span></h1></div>
           <div className="hero-description" style={{ rowGap: 12 }}>
             <p>{brand.description}</p>
             <div className="hero-actions">

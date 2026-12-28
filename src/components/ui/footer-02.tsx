@@ -65,7 +65,7 @@ const Footer02 = () => {
           <div data-slot="footer-brand" className={cn(ENTER, 'flex flex-col gap-3 lg:w-1/3')}>
             <span className="inline-flex items-center gap-2 text-sm font-semibold tracking-[-0.02em] text-foreground">
               <BrandMark className="h-9 w-8" />
-              Heimdall
+              <span className="heimdall-wordmark">Heimdall</span>
             </span>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
               Find your next connection. Discover local businesses, organize eligible leads, and work together.

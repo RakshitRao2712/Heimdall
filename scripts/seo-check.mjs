@@ -1,64 +1,113 @@
 import assert from 'node:assert/strict';
-import {readFile,access} from 'node:fs/promises';
-const pages=JSON.parse(await readFile('src/seo/pages.json','utf8'));
-const faqContent=JSON.parse(await readFile('src/seo/faq.json','utf8'));
-const escapeHtml=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const helpContent=JSON.parse(await readFile('src/seo/troubleshooting.json','utf8'));
-const review=JSON.parse(await readFile('src/seo/review.json','utf8'));
-const titles=new Set();const descriptions=new Set();
-const robots=await readFile('dist/robots.txt','utf8');
-const origin=robots.match(/^Sitemap: (https:\/\/[^/]+)\/sitemap\.xml$/m)?.[1];
-const canonicalUrls=[];
-for(const [path,page] of Object.entries(pages)){
- const html=await readFile(`dist${path==='/'?'':path}/index.html`,'utf8');
- assert.equal((html.match(/<title>/g)||[]).length,1,`${path}: one title`);
- assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${path}: one initial H1`);
- assert.equal((html.match(/<meta name="description"/g)||[]).length,1,`${path}: one description`);
- assert(!titles.has(page.title),`${path}: duplicate title`);titles.add(page.title);
- assert(!descriptions.has(page.description),`${path}: duplicate description`);descriptions.add(page.description);
- assert(page.title.length<=65&&page.description.length<=165,`${path}: metadata too long`);
- assert(html.includes('<html lang="en"'),`${path}: document language`);
- for(const group of faqContent.pages[path]??[])for(const item of faqContent.groups[group].items){assert(html.includes(`<summary>${escapeHtml(item.question)}</summary>`),`${path}: missing initial FAQ question`);assert(html.includes(escapeHtml(item.answer)),`${path}: missing FAQ answer`);assert(html.includes(`href="${item.href}"`),`${path}: missing FAQ guide link`);}
- if(helpContent[path])for(const item of helpContent[path].items){assert(html.includes(escapeHtml(item.question)),`${path}: missing troubleshooting question`);for(const step of item.steps)assert(html.includes(escapeHtml(step)),`${path}: missing troubleshooting step`);}
- if(['/pricing','/how-it-works','/google-places-setup','/foursquare-setup'].includes(path)){assert(html.toLowerCase().includes(`datetime="${review.date}"`),`${path}: missing review date`);for(const source of review.sources)assert(html.includes(source.url),`${path}: missing official source`);}
- const canonical=[...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(match=>match[1]);
- if(origin){
-  const expected=origin+(path==='/'?'/':path+'/');
-  assert.deepEqual(canonical,[expected],path+': expected one canonical at the final directory URL');
-  canonicalUrls.push(canonical[0]);
-  assert(html.includes('index,follow,max-image-preview:large'));
-  assert(html.includes('og:image'));assert(html.includes('twitter:card'));
-  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
-  assert(schema['@graph'].some(v=>v['@type']==='WebPage'&&v.url===expected),path+': WebPage URL must match canonical');
-  if(['/', '/pricing', '/how-it-works'].includes(path)){
-   const app=schema['@graph'].find(v=>v['@type']==='SoftwareApplication');
-   assert(app&&app.offers.price==='0'&&app.isAccessibleForFree===true&&app.offers.priceCurrency==='INR',path+': product offer schema');
+import { access, readFile } from 'node:fs/promises';
+import { pages, publicPath, publicUrls } from './public-pages.mjs';
+
+const json = async name => JSON.parse(await readFile('src/seo/' + name + '.json', 'utf8'));
+const faq = await json('faq');
+const help = await json('troubleshooting');
+const review = await json('review');
+const escapeHtml = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const htmlFor = route => readFile('dist' + publicPath(route) + 'index.html', 'utf8');
+const robots = await readFile('dist/robots.txt', 'utf8');
+const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+const origin = robots.match(/^Sitemap: (https:\/\/[^/]+)\/sitemap.xml$/m)?.[1];
+const urls = origin ? publicUrls(origin) : [];
+const titles = new Set();
+const descriptions = new Set();
+const links = new Map();
+const routes = new Map(Object.keys(pages).map(route => [publicPath(route), route]));
+const clean = html => html.replaceAll(/<[^>]*>/g, '').replaceAll('<!-- -->', '').trim();
+
+assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]), urls, 'Sitemap must match the public URL set');
+if (process.env.VITE_SITE_URL) assert.equal(origin, new URL(process.env.VITE_SITE_URL).origin);
+if (origin) assert.match(robots, /^User-agent: \*\nAllow: \/\nDisallow: \/api\/\nSitemap: https:\/\/[^/]+\/sitemap.xml\n$/);
+else assert.equal(robots.trim(), 'User-agent: *\nDisallow: /');
+for (const [path, page] of Object.entries(pages)) {
+  const html = await htmlFor(path);
+  const check = (condition, message) => assert(condition, path + ': ' + message);
+  check((html.match(/<title>/g)||[]).length === 1 && html.includes('<title>' + escapeHtml(page.title) + '</title>'), 'unique page title');
+  check((html.match(/<h1[ >]/g)||[]).length === 1, 'one initial H1');
+  check((html.match(/<meta name="description"/g)||[]).length === 1 && html.includes(escapeHtml(page.description)), 'description');
+  check(!titles.has(page.title) && !descriptions.has(page.description), 'duplicate metadata');
+  titles.add(page.title);
+  descriptions.add(page.description);
+  check(page.title.length <= 65 && page.description.length <= 165, 'metadata too long');
+  check(html.includes('<html lang="en"'), 'document language');
+  const body = html.split('<body>')[1];
+  check(body.includes('<main') && clean(body).length > 400, 'substantive prerendered content');
+  for (const group of faq.pages[path] ?? []) for (const item of faq.groups[group].items) {
+    check(body.includes('<summary>' + escapeHtml(item.question) + '</summary>') &&
+      body.includes(escapeHtml(item.answer)) && body.includes('href="' + item.href + '"'), 'FAQ ' + item.question);
   }
-  assert(!schema['@graph'].some(v=>v.aggregateRating||v.review),'No invented reviews');
- }else{
-  assert.equal(canonical.length,0,path+': no preview canonical');
-  assert(html.includes('noindex,follow'),path+': unconfigured sites must not index');
- }
- // Match the actual directory URLs, including links with fragments or query strings.
- const base=new URL(path==='/'?'/':path+'/',origin||'https://preview.invalid');
- for(const [,href] of html.matchAll(/\shref="([^"]+)"/g)){
-  const url=new URL(href,base);
-  if(url.origin!==base.origin)continue;
-  const target=url.pathname;
-  if(/^\/(assets|images|fonts)\//.test(target))await access('dist'+target);
-  else if(!['/login','/dashboard','/login/','/dashboard/'].includes(target)){
-   const route=target.replace(/\/$/,'')||'/';
-   assert(Object.hasOwn(pages,route),`${path}: unresolved internal link ${href}`);
-   assert.equal(target,route==='/'?'/':route+'/',`${path}: use the final directory URL for ${href}`);
+  for (const item of help[path]?.items ?? []) for (const text of [item.question, ...item.steps]) {
+    check(body.includes(escapeHtml(text)), 'missing troubleshooting content');
   }
- }
+  if (['/pricing','/how-it-works','/google-places-setup','/foursquare-setup'].includes(path)) {
+    check(body.toLowerCase().includes('datetime="' + review.date + '"'), 'missing review date');
+    for (const source of review.sources) check(body.includes(source.url), 'missing official source');
+  }
+  if (path.startsWith('/guides/')) {
+    for (const [heading, answer] of page.sections) {
+      check(body.includes(escapeHtml(heading)) && body.includes(escapeHtml(answer)), 'missing guide answer');
+    }
+  }
+  if (origin) {
+    const url = origin + publicPath(path);
+    const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual(canonical, [url], path + ': canonical must be the final Pages URL');
+    check(html.includes('content="index,follow,max-image-preview:large"') && !html.includes('content="noindex'), 'indexing');
+    check(html.includes('property="og:url" content="' + url + '"') && html.includes('og:image') && html.includes('twitter:card'), 'social metadata');
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+    const node = type => graph.find(v=>v['@type'] === type);
+    const web = node('WebPage');
+    check(web.url === url && web['@id'] === url + '#page', 'WebPage URL');
+    const ids = new Set(graph.map(item=>item['@id']));
+    check(ids.size === graph.length && !ids.has(undefined), 'graph IDs');
+    for (const match of JSON.stringify(graph).matchAll(/"@id":"([^"]+)"/g)) check(ids.has(match[1]), 'unresolved graph reference');
+    if (path !== '/') {
+      const trail = node('BreadcrumbList').itemListElement;
+      check(trail.at(-1).item === url && trail.every((v,i)=>v.position===i+1 && urls.includes(v.item)), 'breadcrumb trail');
+    }
+    if (['/', '/pricing', '/how-it-works'].includes(path)) {
+      const app = node('SoftwareApplication');
+      check(app.offers.price==='0' && app.isAccessibleForFree===true && app.offers.priceCurrency==='INR' && app.offers.url===origin+'/pricing/', 'product offer');
+    }
+    if (path.startsWith('/blog/') || path.startsWith('/guides/')) {
+      const post = path.startsWith('/blog/');
+      const article = node(post ? 'BlogPosting' : 'Article');
+      check(article.url === url && web.mainEntity['@id'] === article['@id'] && article.mainEntityOfPage['@id'] === web['@id'], 'article relationship');
+      check(clean(body.match(/<h1[^>]*>(.*?)<\/h1>/s)[1]) === escapeHtml(article.headline), 'visible headline');
+      check(body.includes(node('Person').name) && article.author['@id'] === node('Person')['@id'], 'visible author');
+      check(html.includes('property="og:type" content="article"'), 'article social card');
+      if (post) check(body.includes('dateTime="' + article.datePublished + '"') && body.includes('src="' + new URL(article.image).pathname + '"'), 'visible date and image');
+    }
+    if (path === '/guides' || path === '/blog') {
+      const children = urls.filter(u=>u.startsWith(url) && u!==url);
+      assert.deepEqual(node('ItemList').itemListElement.map(i=>i.url).sort(), children.sort());
+      for (const child of children) check(body.includes('href="' + new URL(child).pathname + '"'), 'missing topic link');
+    }
+    check(!graph.some(v=>v.aggregateRating || v.review), 'unsupported reviews');
+  } else {
+    check(html.includes('content="noindex,follow"') && !html.includes('rel="canonical"') && !html.includes('application/ld+json'), 'preview protections');
+  }
+  const targets = new Set();
+  for (const [, target, fragment] of html.matchAll(/(?:href|src|poster)="(\/[^"?#]*)(?:#([^"]+))?/g)) {
+    if (/^\/(assets|images|fonts|videos)\//.test(target)) { await access('dist' + target); continue; }
+    if (['/login', '/dashboard'].includes(target)) continue;
+    check(routes.has(target), 'unresolved or redirecting link ' + target);
+    targets.add(routes.get(target));
+    if (fragment) check((await htmlFor(routes.get(target))).includes('id="' + fragment + '"'), 'missing fragment ' + fragment);
+  }
+  links.set(path, targets);
 }
-const sitemap=await readFile('dist/sitemap.xml','utf8');
-assert(!sitemap.includes('/dashboard')&&!sitemap.includes('/login')&&!sitemap.includes('/api/'),'Private routes in sitemap');
-const locations=[...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match=>match[1]);
-assert.equal(new Set(locations).size,locations.length,'Duplicate sitemap locations');
-assert.deepEqual(locations.sort(),canonicalUrls.sort(),'Sitemap must contain exactly the public canonical URLs');
-if(origin)assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`));else assert(robots.includes('Disallow: /'));
-for(const path of ['/login','/dashboard','/404']){const html=await readFile(`dist${path}/index.html`,'utf8');assert(html.includes('noindex,follow'),`${path}: private/error index protection`);assert(!html.includes('rel="canonical"'),`${path}: private/error canonical`);}
-await access('dist/images/heimdall-social-v2.png');await access('dist/images/heimdall-logo.svg');
-console.log(`SEO checks passed: ${Object.keys(pages).length} public routes, unique metadata, initial headings, links, schema, assets, sitemap and noindex rules. ${origin?'Origin: '+origin:'Staging indexing intentionally disabled.'}`);
+const visited = new Set(['/']);
+for (const path of visited) for (const child of links.get(path)) visited.add(child);
+assert.deepEqual(visited, new Set(Object.keys(pages)), 'unreachable from homepage');
+for (const path of ['/login','/dashboard','/404']) {
+  const html = await htmlFor(path);
+  assert(html.includes('noindex,follow') && !html.includes('rel="canonical"') && !html.includes('application/ld+json'), path);
+}
+assert.equal(await htmlFor('/404'), await readFile('dist/404.html', 'utf8'));
+await access('dist/images/heimdall-social-v2.png');
+await access('dist/images/heimdall-logo.svg');
+console.log(`SEO checks passed for ${visited.size} public pages, links, assets, privacy and ${origin || 'non-indexable preview'}.`);

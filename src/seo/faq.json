@@ -12,8 +12,8 @@
         {
           "question": "Which discovery method should I use?",
           "answer": "Use Google Places to find operational businesses with no website listed in their Google record. Use Foursquare to discover businesses and filter available websites, phone numbers, and social profiles. Missing information does not prove a business has no website or contact details.",
-          "href": "/how-it-works/",
-          "linkLabel": "Compare the workflows"
+          "href": "/guides/google-places-vs-foursquare/",
+          "linkLabel": "Compare Google Places and Foursquare"
         },
         {
           "question": "Do I need my own API keys?",
@@ -95,6 +95,12 @@
           "answer": "No. Fields depend on the information returned by Foursquare. Use the website, phone, and social filters to narrow the results; missing fields are not inferred or invented.",
           "href": "/how-it-works/",
           "linkLabel": "Learn about results"
+        },
+        {
+          "question": "Can I save or export Foursquare results?",
+          "answer": "Heimdall displays Foursquare results in the current page only. A full refresh clears those rows. This workflow has no saved history, lead file or CSV export.",
+          "href": "/foursquare/",
+          "linkLabel": "Explore Foursquare filters"
         }
       ]
     },
@@ -106,6 +112,12 @@
           "answer": "A target is an upper bound, not a guarantee. Availability, filters, duplicate records, provider limits, and errors can reduce the count. Google Places may try related searches; Foursquare makes one search request for up to the selected count.",
           "href": "/how-it-works/",
           "linkLabel": "Read how targets work"
+        },
+        {
+          "question": "Can I skip leads I already saved?",
+          "answer": "Yes. Select your own lead files under “Skip leads from saved files” before searching. Heimdall checks provider IDs and pairs a business name with its address or phone number to find matches.",
+          "href": "/guides/skip-duplicate-leads/",
+          "linkLabel": "See how duplicate matching works"
         },
         {
           "question": "Can I change screens while a search runs?",

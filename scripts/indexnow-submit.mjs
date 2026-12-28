@@ -1,7 +1,7 @@
+import {publicUrls} from './public-pages.mjs';
 import {readFile} from 'node:fs/promises';
 const {key,origin}=JSON.parse(await readFile('src/seo/indexnow.json','utf8'));
-const pages=JSON.parse(await readFile('src/seo/pages.json','utf8'));
-const urls=Object.keys(pages).map(path=>origin+(path==='/'?'':path));
+const urls=publicUrls(origin);
 const get=async url=>fetch(url,{signal:AbortSignal.timeout(20000),cache:'no-store'});
 if(process.argv.includes('--wait')){
  const revision=process.env.GITHUB_SHA;
