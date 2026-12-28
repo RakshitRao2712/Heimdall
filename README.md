@@ -124,7 +124,7 @@ Display names are unique across accounts, case-insensitively after Unicode norma
 ### Google sign-in
 Create a Web application OAuth client in Google Cloud → Google Auth Platform. Configure branding/audience and add test users while in Testing mode. Add the exact redirect URI `http://127.0.0.1:5174/api/auth/google/callback`.
 
-Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the backend `.env.local` (never frontend VITE variables). The currently running backend uses `/Users/Krish/Documents/Playground/leadScrapper-fast/.env.local`. Restart the backend after configuring. The login button becomes available when both credentials are present. Use `127.0.0.1:5174` consistently; localhost has separate session cookies.
+Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the backend `.env.local` (never frontend VITE variables). Restart the backend after configuring. The login button becomes available when both credentials are present. Use `127.0.0.1:5174` consistently; localhost has separate session cookies.
 
 For deployment set `HEIMDALL_FRONTEND_URL` to the public HTTPS origin and `HEIMDALL_GOOGLE_REDIRECT_URI` to its `/api/auth/google/callback` URL, register that exact callback with Google, and proxy `/api` to the backend. Google scopes are only openid, email, profile; no Places or Gmail access. The backend validates OIDC and verified email, persists Google subject bindings, discards provider tokens after login, and uses the existing workspace session/onboarding. Password accounts keep their password; Google can automatically link authoritative Gmail/Workspace addresses. Existing third-party email accounts require password sign-in rather than automatic linking. Google-only accounts get an unknowable random password hash.
 
