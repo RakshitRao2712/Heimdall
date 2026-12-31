@@ -142,8 +142,15 @@ Set `VITE_SITE_URL=https://YOUR-REAL-DOMAIN` before building to generate self-re
 
 After deployment: verify redirects to one HTTPS hostname, verify real 404 statuses, check `/robots.txt` and `/sitemap.xml`, register the domain with Google Search Console using its DNS verification record, submit the sitemap, and inspect the main public URLs. Search rankings and rich results are not guaranteed. Validate Google rendering, Core Web Vitals and mobile layouts on the public site; review Search Console query data before expanding keyword-focused content. The intro animation still needs real-device performance measurement.
 
-### Search provider update
-Website Copyright uses each signed-in user’s own Brave Search API key. Connect it in Scrape → Website Copyright; setup instructions are at `/brave-search-setup`. Keys are kept only in the backend session, never returned to the client or persisted, and cleared on sign-out/session expiry. Both workspace and legacy search routes require the session key and Premium access. No shared environment key is used. Google Places and Brave Search usage are billed separately by each provider and excluded from ₹100. Live Brave testing requires a user-supplied active key.
+### Search provider setup
+Connect your own API key for the discovery method you want to use:
+
+- [Google Places setup](https://heimdall.life/google-places-setup/): enable Places API (New) in a Google Cloud project with active billing and connect the key under Scrape → Google Places.
+- [Foursquare setup](https://heimdall.life/foursquare-setup/): generate a Service API key for a Foursquare Places project, then connect it under Scrape → Foursquare Business Discovery.
+
+Both providers bill usage separately. Keep API keys private and review the provider account's billing and access limits before searching. See [how the discovery methods compare](https://heimdall.life/how-it-works/).
+
+Earlier references to Website Copyright, Brave Search and `/brave-search-setup` are historical and do not describe the current public discovery workflow.
 
 ### Target-based discovery
 Both methods offer 10, 25, or 50 matching leads. They paginate each provider query, then automatically try related queries and area modifiers while preserving the original search text and all qualification filters. Matches are deduplicated across queries (place IDs for Google; website domains for Brave). They no longer stop after the first 60 Google candidates or first Brave query, and the expanded run has no fixed three-minute cutoff.
