@@ -337,7 +337,7 @@ function FullscreenNav({
         </a>
 
         <div className="nav-header-actions">
-        <ShinyButton className="nav-start-button" onClick={() => { if (isOpen) onCloseMenu(); window.location.assign(user ? '/dashboard' : '/login'); }}>{user ? 'Dashboard' : 'Get started'}</ShinyButton>
+        <ShinyButton className="nav-start-button" onClick={() => { if (isOpen) onCloseMenu(); window.location.assign(user ? '/dashboard/' : '/login/'); }}>{user ? 'Dashboard' : 'Get started'}</ShinyButton>
         <button
           ref={toggleButtonRef}
           onClick={onToggleMenu}

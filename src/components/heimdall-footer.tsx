@@ -30,7 +30,7 @@ export function HeimdallFooter() {
           { label: 'Foursquare', href: '/foursquare/' },
           { label: 'How it works', href: '/how-it-works/' },
           { label: 'Guides', href: '/guides/' },
-        ], cta: { label: 'start.', href: '/dashboard' } },
+        ], cta: { label: 'start.', href: '/dashboard/' } },
         { title: 'Heimdall', links: [
           { label: 'About', href: '/about/' },
           { label: 'Blog', href: '/blog/' },

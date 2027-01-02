@@ -19,7 +19,7 @@ function website(value: string | null) { try { const url = new URL(value || '');
 class TeamRequestError extends Error { constructor(message: string, readonly status: number) { super(message); } }
 async function get<T>(endpoint: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(`/api/workspace/${endpoint}`, { credentials: 'same-origin', cache: 'no-store', signal });
-  if (response.status === 401) { window.location.replace('/login'); throw new Error('Please sign in again.'); }
+  if (response.status === 401) { window.location.replace('/login/'); throw new Error('Please sign in again.'); }
   if (!response.ok) { let message = ''; try { const body = await response.json(); message = body.detail || body.message || ''; } catch { /* Status fallback. */ } throw new TeamRequestError(message || 'Could not load your team workspace. Please retry.', response.status); }
   return response.json();
 }

@@ -1,7 +1,7 @@
 {
   "/": {
     "title": "Heimdall | Find Local Business Leads for Web Design",
-    "description": "Search Google Places for businesses with no website listed or check Foursquare for contact details. Heimdall is free with your own API keys. Provider fees may apply.",
+    "description": "Find local businesses with no website listed on Google Places or check contacts on Foursquare. Use Heimdall free with your API keys. Provider fees may apply.",
     "heading": "Your next customer, waiting to be found.",
     "sections": [
       [
@@ -73,9 +73,10 @@
     ]
   },
   "/google-places-setup": {
+    "datePublished": "2026-11-02",
     "title": "Connect Google Places API to Heimdall | Setup Guide",
     "description": "Set up Google Cloud billing, enable Places API (New), create and restrict your API key, and connect it to Heimdall. Understand separate Google usage charges.",
-    "heading": "Connect Google Places",
+    "heading": "Connect Google Places.",
     "sections": [
       [
         "Create your Google Cloud project",
@@ -176,9 +177,10 @@
     ]
   },
   "/foursquare-setup": {
+    "datePublished": "2026-11-03",
     "title": "How to Connect a Foursquare Places API Key | Heimdall",
     "description": "Create a Foursquare Service API key, connect it to Heimdall and troubleshoot a rejected key or an empty local search.",
-    "heading": "Connect Foursquare",
+    "heading": "Connect Foursquare.",
     "sections": [
       [
         "Create a Service API key",
@@ -247,6 +249,7 @@
     ]
   },
   "/for-freelancers": {
+    "datePublished": "2026-11-12",
     "title": "How to Find Local Clients as a Freelancer | Heimdall",
     "description": "Choose a niche, search one city and check which businesses could use your service. Build a shortlist based on a specific customer problem.",
     "heading": "How to find local freelance clients",
@@ -322,6 +325,7 @@
     "sections": []
   },
   "/guides/first-search": {
+    "datePublished": "2026-11-12",
     "title": "Your First Business Search in Heimdall | Illustrated Guide",
     "description": "Connect your own provider key, enter a category and city, choose a target and review the results of your first local business search in Heimdall.",
     "heading": "Run your first business search",
@@ -366,6 +370,7 @@
     "heading": "Find local business opportunities by looking for specific needs"
   },
   "/guides/google-places-vs-foursquare": {
+    "datePublished": "2026-12-29",
     "title": "Google Places vs Foursquare for Local Leads | Heimdall",
     "description": "Choose Google Places to find businesses with no website listed. Choose Foursquare to review existing websites, phone numbers and social profiles.",
     "heading": "Google Places vs Foursquare for local leads",
@@ -389,6 +394,7 @@
     ]
   },
   "/guides/skip-duplicate-leads": {
+    "datePublished": "2026-12-29",
     "title": "How to Skip Duplicate Leads in Local Searches | Heimdall",
     "description": "Select saved files before a search. Heimdall skips matching businesses by provider ID, name and address, or name and phone number.",
     "heading": "How to skip duplicate business leads",

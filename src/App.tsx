@@ -41,7 +41,7 @@ export default function App() {
           <div className="hero-description" style={{ rowGap: 12 }}>
             <p>{brand.description}</p>
             <div className="hero-actions">
-            <ShinyButton href={user ? '/dashboard' : '/login'}>{loading ? 'Get started' : user ? 'Dashboard' : 'Get started'}</ShinyButton>
+            <ShinyButton href={user ? '/dashboard/' : '/login/'}>{loading ? 'Get started' : user ? 'Dashboard' : 'Get started'}</ShinyButton>
               <a className="hero-how-link" href="/how-it-works/">How it works?</a>
             </div>
             <div className="mt-4 flex max-w-full flex-col items-center gap-1 text-center">

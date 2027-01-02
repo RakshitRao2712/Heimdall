@@ -5,6 +5,7 @@ import { pages, publicPath, publicUrls } from './public-pages.mjs';
 
 const revision = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || '';
 const brand = JSON.parse(await readFile('src/seo/brand.json', 'utf8'));
+const workspace = JSON.parse(await readFile('src/seo/workspace.json', 'utf8'));
 const env = { ...loadEnv('production', process.cwd(), ''), ...process.env };
 const site = env.VITE_SITE_URL ? new URL(env.VITE_SITE_URL) : null;
 if (site && (site.protocol !== 'https:' || ['localhost', '127.0.0.1'].includes(site.hostname) ||
@@ -20,7 +21,7 @@ const ref = id => ({ '@id': id });
 const organization = ref(home + '#organization');
 const website = ref(home + '#website');
 const operator = ref(absolute('/about') + '#operator');
-const software = ref(home + '#software');
+const service = ref(home + '#service');
 const posts = new Map(blogPosts.map(post => [articlePath(post.slug), post]));
 const collections = new Map([['/blog', [...posts.keys()]], ['/guides', guides]]);
 const socialImage = origin + '/images/heimdall-social-v2.png';
@@ -51,11 +52,11 @@ function graphFor(path, info, url) {
     })) });
   }
   if (['/', '/pricing', '/how-it-works'].includes(path)) {
-    page.mainEntity = software;
-    graph.push({ '@type': 'SoftwareApplication', ...software, name: brand.name, url: home,
-      applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser',
-      description: brand.description, isAccessibleForFree: true, publisher: organization,
-      featureList: ['Google Places discovery', 'Foursquare business discovery', 'Named lead files', 'Team collaboration'],
+    // A SoftwareApplication rich result requires genuine public ratings or reviews.
+    page.mainEntity = service;
+    graph.push({ '@type': 'Service', ...service, name: brand.name, url: home,
+      serviceType: 'Local business discovery and lead management',
+      description: brand.description, provider: organization,
       offers: { '@type': 'Offer', url: absolute('/pricing'), price: '0', priceCurrency: 'INR',
         description: 'Free Heimdall access. Provider API fees are billed separately.' } });
   }
@@ -66,13 +67,14 @@ function graphFor(path, info, url) {
         '@type': 'ListItem', position: index + 1, name: pages[route].heading, url: absolute(route),
       })) });
   }
-  if (post || guide) {
+  if (post || info.datePublished) {
     page.mainEntity = ref(url + '#article');
     graph.push({ '@type': post ? 'BlogPosting' : 'Article', ...page.mainEntity,
       headline: post?.title ?? info.heading, description: post?.excerpt ?? info.description,
       author: operator, publisher: organization, mainEntityOfPage: ref(page['@id']),
       inLanguage: 'en', isAccessibleForFree: true, url,
-      ...(post && { datePublished: articlePublished, articleSection: post.category, image: origin + post.image }),
+      datePublished: post ? articlePublished : info.datePublished,
+      ...(post && { articleSection: post.category, image: origin + post.image }),
       ...(path === '/guides/first-search' && { image: ['google-setup','workflow'].map(name => origin + '/images/guides/' + name + '.webp') }),
     });
   }
@@ -104,8 +106,10 @@ function routeAssets(path) {
 }
 
 function buildHead(path, info) {
-  const title = info?.title ?? ({ '/login': 'Sign In', '/dashboard': 'Dashboard', '/404': 'Page Not Found' })[path] + ' | Heimdall';
-  const description = info?.description ?? (path === '/404' ? 'This page could not be found. Return to Heimdall’s home page.' : 'Sign in to your private Heimdall workspace.');
+  const { title, description } = info ?? workspace[path] ?? {
+    title: 'Page Not Found | Heimdall',
+    description: 'This page could not be found. Return to Heimdall’s home page.',
+  };
   const indexable = Boolean(info && origin);
   const head = [
     ...routeAssets(path),
@@ -119,12 +123,13 @@ function buildHead(path, info) {
   if (indexable) {
     const url = absolute(path);
     const post = posts.get(path);
-    const article = post || guides.includes(path);
+    const published = post ? articlePublished : info.datePublished;
     const properties = {
-      'og:type': article ? 'article' : 'website', 'og:site_name': brand.name, 'og:url': url,
+      'og:type': published ? 'article' : 'website', 'og:site_name': brand.name, 'og:url': url,
       'og:title': title, 'og:description': description, 'og:image': socialImage,
       'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': 'Heimdall — Your next customer, waiting to be found.',
-      ...(post && { 'article:published_time': articlePublished, 'article:section': post.category }),
+      ...(published && { 'article:published_time': published }),
+      ...(post && { 'article:section': post.category }),
       'twitter:card': 'summary_large_image', 'twitter:title': title, 'twitter:description': description,
       'twitter:image': socialImage, 'twitter:image:alt': 'Heimdall — Your next customer, waiting to be found.',
     };
@@ -138,11 +143,33 @@ function buildHead(path, info) {
   return head.join('\n');
 }
 
-for (const path of [...Object.keys(pages), '/login', '/dashboard', '/404']) {
+// Cloudflare otherwise turns public mailto links into /cdn-cgi/l/email-protection
+// URLs which return 404 without the browser decoder. Keep the support address usable.
+function publicContent(path) {
+  const content = renderPublicPage(path);
+  return content.includes(brand.supportEmail) ? '<!--email_off-->' + content + '<!--/email_off-->' : content;
+}
+
+function workspaceFallback(path) {
+  const login = path === '/login';
+  const instructions = login
+    ? `<h2>Signing in for the first time</h2>
+       <p>Choose Google sign-in or create an account with your email address and a password of at least ten characters. If you choose email, enter the verification code sent to your inbox. Check your spam folder if it does not arrive.</p>
+       <p>Already have an account? Use the same sign-in method you chose when you registered. If you need help recovering access, <a href="/contact/">contact support</a> from your account email. Never share a password or verification code.</p>`
+    : `<h2>Accessing your workspace</h2>
+       <p>If your session has ended, <a href="/login/">sign in again</a> with the account you used to save your leads. Look in your lead files for saved searches and check your team workspace for shared results.</p>
+       <p>Before running a new search, reconnect your own provider key if prompted. Follow the <a href="/google-places-setup/">Google Places setup guide</a> or the <a href="/foursquare-setup/">Foursquare setup guide</a>. Keep your keys private. Your provider may charge for requests separately.</p>`;
+  return `<main><h1>${login ? 'Sign in to Heimdall' : 'Heimdall dashboard'}</h1>
+    <p>Enable JavaScript and reload this page to open your private workspace.</p>
+    <noscript>${instructions}<p>You can still read the <a href="/guides/first-search/">first search guide</a> and <a href="/pricing/">check provider costs</a> without signing in.</p></noscript>
+    <a href="/">Back to home</a></main>`;
+}
+
+for (const path of [...Object.keys(pages), ...Object.keys(workspace), '/404']) {
   const info = pages[path];
-  const content = info ? renderPublicPage(path) : path === '/404'
+  const content = info ? publicContent(path) : path === '/404'
     ? '<main><h1>Page not found</h1><a href="/">Back to Heimdall</a></main>'
-    : '<main><h1>Heimdall private workspace</h1><p>JavaScript is required to sign in and use your workspace.</p><a href="/">Back to home</a></main>';
+    : workspaceFallback(path);
   const html = template.replace(/<title>.*?<\/title>/s, '').replace(/<meta name="description"[^>]*>/, '')
     .replace('</head>', () => buildHead(path, info) + '</head>')
     .replace('<div id="root"></div>', () => `<div id="root">${content}</div>`);

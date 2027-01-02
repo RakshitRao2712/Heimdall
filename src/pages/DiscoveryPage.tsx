@@ -1,3 +1,4 @@
+import { ArticleDate } from '@/components/article-date';
 import { ShinyButton } from '@/components/ui/shiny-button';
 import { useSession } from '@/auth/session';
 import { PublicPageFooter } from '@/components/public-page-footer';
@@ -20,9 +21,9 @@ export default function DiscoveryPage({path}:{path:string}) {
     {path === '/guides/skip-duplicate-leads' && <MatchExamples/>}
     {path === '/guides/google-places-vs-foursquare' && <RequestExample/>}
     <GuideLinks path={path}/>
-    <div className="workspace-entry-action"><ShinyButton className="nav-start-button" href={user ? '/dashboard' : '/login'}>{user ? 'Dashboard' : 'Sign in'}</ShinyButton></div>
+    <div className="workspace-entry-action"><ShinyButton className="nav-start-button" href={user ? '/dashboard/' : '/login/'}>{user ? 'Dashboard' : 'Sign in'}</ShinyButton></div>
     <aside className="content-review">
-      <p>Heimdall product guide maintained by <a href="/about/" rel="author">{brand.operator}</a>. <a href="/contact/">Suggest a correction</a>.</p>
+      <p>Heimdall product guide maintained by <a href="/about/" rel="author">{brand.operator}</a>.<ArticleDate path={path}/> <a href="/contact/">Suggest a correction</a>.</p>
       <p>Heimdall is free to use. Your provider may charge for API requests. <a href="/pricing/">Review access and API costs</a>.</p>
     </aside>
   </main><PublicPageFooter/></div>;

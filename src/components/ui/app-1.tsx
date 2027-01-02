@@ -31,7 +31,7 @@ function validRun(value: unknown): value is Run {
 }
 async function api(path: string, signal?: AbortSignal) {
   const response = await fetch(path, { credentials: 'same-origin', signal, cache: 'no-store' });
-  if (response.status === 401) { window.location.replace('/login'); throw new Error('Your session expired. Please sign in.'); }
+  if (response.status === 401) { window.location.replace('/login/'); throw new Error('Your session expired. Please sign in.'); }
   if (!response.ok) {
     let message = ''; try { const body = await response.json(); if (typeof body.detail === 'string') message = body.detail; else if (typeof body.message === 'string') message = body.message; } catch { /* use status fallback */ }
     const defaults: Record<number, string> = { 400: 'Check your search terms and page count.', 502: 'The search provider could not complete this search. Check the backend connection or try again later.', 503: 'The search service is busy. Please try again shortly.' };
@@ -73,7 +73,7 @@ export function App1() {
     async function poll(){try {const value=await api('/api/workspace/search/progress',controller.signal) as Run['progress'];if(active&&value&&typeof value.checked==='number')setSearchProgress(value);}catch{}}
     void poll();const timer=setInterval(()=>void poll(),1500);return()=>{active=false;controller.abort();clearInterval(timer);};
   },[pending]);
-  function navigate(next: WorkspaceView) { setWebsiteOnly(false); setSocialOnly(false); setView(next); setFilter(''); setPhoneOnly(false); setError(''); setNotice(''); window.history.pushState({}, '', next === 'dashboard' ? '/dashboard' : `/dashboard?method=${next}`); }
+  function navigate(next: WorkspaceView) { setWebsiteOnly(false); setSocialOnly(false); setView(next); setFilter(''); setPhoneOnly(false); setError(''); setNotice(''); window.history.pushState({}, '', next === 'dashboard' ? '/dashboard/' : `/dashboard/?method=${next}`); }
   function openRun(run: Run) { setSelection(prev => ({ ...prev, [run.method]: run.id })); navigate(run.method); }
   async function search(event?: FormEvent, orbQuery?: string) {
     event?.preventDefault(); if (!canSearch || searchRequest.current || pending || !(orbQuery ?? query[method]).trim()) return;

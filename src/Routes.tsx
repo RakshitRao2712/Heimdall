@@ -27,8 +27,8 @@ function Route() {
   if (import.meta.env.DEV && path === '/connection-preview') return <WorkspaceConnection immediate />;
   if (path !== '/login' && path !== '/dashboard') return <main className="info-main"><h1>Page not found</h1><p>This page does not exist.</p><a href="/">Back to Heimdall</a></main>;
   if (loading && path !== '/login') return <WorkspaceConnection />;
-  if (path === '/dashboard' && !user) { window.location.replace('/login'); return null; }
-  if (path === '/login' && user) { if (new URLSearchParams(window.location.search).get('google') === 'success') { try { sessionStorage.setItem('heimdall-login-intro', 'pending'); } catch { /* Optional intro. */ } } window.location.replace('/dashboard'); return null; }
+  if (path === '/dashboard' && !user) { window.location.replace('/login/'); return null; }
+  if (path === '/login' && user) { if (new URLSearchParams(window.location.search).get('google') === 'success') { try { sessionStorage.setItem('heimdall-login-intro', 'pending'); } catch { /* Optional intro. */ } } window.location.replace('/dashboard/'); return null; }
   return path === '/login' ? <Login /> : <DashboardEntry />;
 }
 export default function App({ publicPage }: { publicPage: React.ReactNode }) { return <SessionProvider><AnalyticsConsent/><SeoMetadata/><Suspense fallback={<div className="route-loading" role="status">Loading Heimdall…</div>}>{publicPage ?? <Route />}</Suspense></SessionProvider>; }

@@ -1,3 +1,4 @@
+import { ArticleDate } from '@/components/article-date';
 import { PublicPageFooter } from '@/components/public-page-footer';
 import { usePublicPageFade } from '@/components/ui/public-page-fade';
 import { ProductWalkthrough } from '@/components/product-walkthrough';
@@ -17,7 +18,7 @@ const billingUrl = 'https://developers.google.com/maps/documentation/places/web-
 export default function InfoPage({ path }: { path: string }) {
   usePublicPageFade(path);
   const { user } = useSession();
-  const start = user ? '/dashboard' : '/login';
+  const start = user ? '/dashboard/' : '/login/';
   const isPricing = path === '/pricing';
   const isWebSetup = path === '/foursquare-setup';
   const searchProvider = 'Foursquare';
@@ -34,13 +35,13 @@ export default function InfoPage({ path }: { path: string }) {
 <section className="info-card"><span className="info-step">01</span><h2>Create a {searchProvider} account</h2><p>Register and verify your email at the <a href={providerDashboard} target="_blank" rel="noreferrer">{searchProvider} dashboard ↗</a>. You can use any browser.</p></section>
 <section className="info-card"><span className="info-step">02</span><h2>Create a Places project</h2><p>Create or select a project in the Foursquare developer console and enable Places API access.</p></section>
 <section className="info-card"><span className="info-step">03</span><h2>Generate a Service API key</h2><p>Open the project credentials, generate a Service API key and copy it privately.</p><a href="https://docs.foursquare.com/fsq-developers-places/reference/authentication">Foursquare authentication guide ↗</a></section>
-<section className="info-card"><span className="info-step">04</span><h2>Connect Foursquare in Heimdall</h2><p>Open Scrape → Foursquare Business Discovery, paste your key and search by business type and city. Filter the returned listings by website, phone, or social profile.</p><a className="info-cta" href={user ? '/dashboard?method=foursquare' : '/login'}>Connect Foursquare <ArrowRight size={16}/></a></section>
+<section className="info-card"><span className="info-step">04</span><h2>Connect Foursquare in Heimdall</h2><p>Open Scrape → Foursquare Business Discovery, paste your key and search by business type and city. Filter the returned listings by website, phone, or social profile.</p><a className="info-cta" href={user ? '/dashboard/?method=foursquare' : '/login/'}>Connect Foursquare <ArrowRight size={16}/></a></section>
 </div><aside className="info-note"><h2>500 free Pro calls</h2><p>Foursquare publishes a 500-call free Pro allowance. One Heimdall Foursquare search makes one request. Any usage charges are billed to your own Foursquare account. Heimdall does not pay provider API fees.</p><a href="https://docs.foursquare.com/developer/reference/upcoming-changes">Foursquare pricing ↗</a></aside></> : <>
         <div className="info-steps">
           <section className="info-card"><span className="info-step">01</span><h2>Create a Google Cloud project</h2><p>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer">Google Cloud Console ↗</a>, create or select a project, and link an active billing account.</p></section>
           <section className="info-card"><span className="info-step">02</span><h2>Enable Places API (New)</h2><p>In the API Library, find and enable Places API (New) for that project. Heimdall uses this API for its Google Places searches.</p></section>
           <section className="info-card"><span className="info-step">03</span><h2>Create and restrict your key</h2><p>Create an API key in Credentials and restrict its API access to Places API (New). Requests come from the Heimdall server: IP restrictions must allow that server's outbound IP, rather than your browser's website referrer.</p><a href={setupUrl} target="_blank" rel="noreferrer">Follow Google's setup guide ↗</a></section>
-          <section className="info-card"><span className="info-step">04</span><h2>Connect inside Heimdall</h2><p>Sign in, open Scrape → Google Places, paste your key into the API key field, and save it. Enter a business type and location, then run a search.</p><p>Your key stays in your server session and clears when you sign out or the session expires. Reconnect it when needed.</p><a className="info-cta" href={user ? '/dashboard?method=maps' : '/login'}>Connect Google Places <ArrowRight size={16} /></a></section>
+          <section className="info-card"><span className="info-step">04</span><h2>Connect inside Heimdall</h2><p>Sign in, open Scrape → Google Places, paste your key into the API key field, and save it. Enter a business type and location, then run a search.</p><p>Your key stays in your server session and clears when you sign out or the session expires. Reconnect it when needed.</p><a className="info-cta" href={user ? '/dashboard/?method=maps' : '/login/'}>Connect Google Places <ArrowRight size={16} /></a></section>
         </div>
         <aside className="info-note"><a href="/foursquare-setup/">Set up Foursquare →</a><h2>Google Places free allowance</h2><p>Google’s global pricing includes 1,000 free Text Search Enterprise requests per month. Accounts eligible for India pricing have separate allowances. A Heimdall search can make several requests, and Google bills your own Cloud account for any charges.</p><a href={billingUrl} target="_blank" rel="noreferrer">Google usage, quotas and billing ↗</a></aside>
       </> : <>
@@ -59,7 +60,7 @@ export default function InfoPage({ path }: { path: string }) {
       {path === '/how-it-works' && <><MethodComparison /><ProductWalkthrough /></>}
       <Troubleshooting path={path} />
       <PageFAQ path={path} />
-      <ContentReview />
+      <ContentReview path={path} />
     </main>
     <PublicPageFooter/>
   </div>;

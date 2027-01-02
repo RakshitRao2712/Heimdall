@@ -12,16 +12,16 @@ export default function Login() {
   const [challenge, setChallenge] = useState<EmailChallenge | null>(null);
   function signedIn(user: { email: string }) {
     try { sessionStorage.setItem('heimdall-login-intro', 'pending'); } catch { /* Optional transition marker. */ }
-    setUser(user); window.location.assign('/dashboard');
+    setUser(user); window.location.assign('/dashboard/');
   }
   useEffect(() => {
     const controller = new AbortController();
     setGoogleStatus('loading');
     readinessRequest('/api/auth/google/config', controller.signal).then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(config => { if (typeof config?.enabled !== 'boolean') throw new Error(); setGoogleStatus(config.enabled ? 'enabled' : 'disabled'); }).catch(() => { if (!controller.signal.aborted) setGoogleStatus('error'); });
     const result = new URLSearchParams(window.location.search).get('google');
-    if (result === 'error') { setError('Google sign-in could not be completed. Try again, or use your email and password.'); window.history.replaceState({}, '', '/login'); }
+    if (result === 'error') { setError('Google sign-in could not be completed. Try again, or use your email and password.'); window.history.replaceState({}, '', '/login/'); }
     if (result === 'success') {
-      window.history.replaceState({}, '', '/login');
+      window.history.replaceState({}, '', '/login/');
       readinessRequest('/api/auth/me', controller.signal).then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(signedIn).catch(() => { if (!controller.signal.aborted) setError('Your Google session could not be loaded. Please try again.'); });
     }
     return () => controller.abort();

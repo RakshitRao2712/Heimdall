@@ -60,7 +60,7 @@ export function HomepageNav({ footerWordmark = false }: { footerWordmark?: boole
         </NavigationMenuPositioner>
       </NavigationMenu>
       <div className="nav-header-actions">
-        <ShinyButton className="nav-start-button" href={user ? '/dashboard' : '/login'}>
+        <ShinyButton className="nav-start-button" href={user ? '/dashboard/' : '/login/'}>
           {user ? 'Dashboard' : 'Get started'}
         </ShinyButton>
       </div>

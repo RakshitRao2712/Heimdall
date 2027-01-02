@@ -1,0 +1,10 @@
+{
+  "/login": {
+    "title": "Sign In | Heimdall",
+    "description": "Sign in to Heimdall with Google or email, or create a free account to search local businesses and save leads with your team."
+  },
+  "/dashboard": {
+    "title": "Dashboard | Heimdall",
+    "description": "Open your private Heimdall dashboard to search for local businesses, review saved leads, manage provider keys and work with your team."
+  }
+}

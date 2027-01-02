@@ -88,7 +88,7 @@ export function WorkspaceProfile({ email, keyConfigured, keyLoading, searches, l
         </div>
         <div className="profile-account-details">
           <div><span>API connections</span><strong>{keyLoading ? 'Checking Google Places…' : keyConfigured ? 'Google Places connected' : 'Google Places not connected'}</strong></div>
-          <div className="profile-connection-actions"><button className="workspace-button" type="button" onClick={onManageKey}><KeyRound size={14} aria-hidden="true"/>Manage Google key</button><a className="workspace-button" href="/dashboard?method=foursquare"><KeyRound size={14} aria-hidden="true"/>Manage Foursquare key</a></div>
+          <div className="profile-connection-actions"><button className="workspace-button" type="button" onClick={onManageKey}><KeyRound size={14} aria-hidden="true"/>Manage Google key</button><a className="workspace-button" href="/dashboard/?method=foursquare"><KeyRound size={14} aria-hidden="true"/>Manage Foursquare key</a></div>
         </div>
         <p className="profile-storage-note">Personal workspace · {searches} saved searches. Profile details and lead files save to your account. Cover and profile photos stay in this browser.</p>
         {error && <p role="alert" className="profile-form-error">{error}</p>}

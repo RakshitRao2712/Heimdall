@@ -33,7 +33,7 @@ export default function BlogArticlePage({ path }: { path: string }) {
       <aside className="blog-article-next"><h2>Put your research into action</h2><p>Follow the setup guide for your chosen provider, then start a focused search in Heimdall.</p><div>{post.slug === 'find-local-business-opportunities'
         ? <a href="/guides/skip-duplicate-leads/">Skip leads already reviewed <ArrowRight size={15}/></a>
         : <a href="/guides/google-places-vs-foursquare/">Compare discovery methods <ArrowRight size={15}/></a>}
-        <a href="/google-places-setup/">Google Places setup <ArrowRight size={15}/></a><a href="/foursquare-setup/">Foursquare setup <ArrowRight size={15}/></a><a href="/dashboard">Open Heimdall <ArrowRight size={15}/></a></div></aside>
+        <a href="/google-places-setup/">Google Places setup <ArrowRight size={15}/></a><a href="/foursquare-setup/">Foursquare setup <ArrowRight size={15}/></a><a href="/dashboard/">Open Heimdall <ArrowRight size={15}/></a></div></aside>
       </div>
       </div>
     </article>
