@@ -159,6 +159,8 @@ Google Places can fetch more pages and expand to related categories or areas, de
 
 Foursquare makes a single provider search request per run, rather than paginating or expanding queries. Its results are available on the current page and clear on reload. Each provider may charge for API usage, so review your account's limits before searching. See [how search works](https://heimdall.life/how-it-works/).
 
+To avoid revisiting businesses you've already collected, expand **Skip leads from saved files** in either discovery method and select your eligible personal lead files before searching. Heimdall compares provider IDs or a business's normalized name combined with its address or phone number. The selected files are not modified. Missing matching details can let repeats through, and excluding earlier leads may reduce the number returned. Team folders alone are not exclusions. See the [duplicate lead guide](https://heimdall.life/guides/skip-duplicate-leads/).
+
 ### SEO and launch-risk review
 See [the audit](docs/seo-and-launch-audit.md) before public launch. Full Google result storage, exports and team copies are enabled at the owner’s request pending provider/legal review. Broader provider-use permissions remain a documented launch-review requirement. No legal compliance or lawsuit immunity is claimed. Run `npm run build` and `npm run seo:check`; configure the real `VITE_SITE_URL` only when ready to deploy. No domain means intentional staging noindex.
 
